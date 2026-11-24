@@ -1,0 +1,26 @@
+- name: Install Apache, mod_php and PHP extensions needed by WordPress
+  apt:
+    name:
+      - apache2
+      - libapache2-mod-php
+      - php-cli
+      - php-mysql
+      - php-xml
+      - php-curl
+      - php-gd
+      - php-mbstring
+      - php-zip
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Remove Apache default page
+  file:
+    path: /var/www/html/index.html
+    state: absent
+
+- name: Ensure Apache is running and enabled at boot
+  service:
+    name: apache2
+    state: started
+    enabled: true
