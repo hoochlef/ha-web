@@ -1,0 +1,18 @@
+- name: Install MariaDB
+  apt:
+    name: mariadb-server
+    state: present
+
+- name: Ensure MariaDB is running and enabled at boot
+  service:
+    name: mariadb
+    state: started
+    enabled: true
+
+- name: Create WordPress database and user
+  command: >
+    mysql -e "CREATE DATABASE IF NOT EXISTS {{ db_name }} CHARACTER SET utf8mb4;
+    CREATE USER IF NOT EXISTS '{{ db_user }}'@'localhost' IDENTIFIED BY '{{ db_password }}';
+    GRANT ALL ON {{ db_name }}.* TO '{{ db_user }}'@'localhost';"
+  changed_when: false
+  no_log: true
