@@ -1,0 +1,4 @@
+- hosts: baseline
+  become: true
+  roles:
+    - baseline
