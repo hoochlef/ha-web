@@ -1,3 +1,4 @@
 # Vagrant files
 .vagrant/
 
+ansible/.vault_pass
