@@ -1,0 +1,47 @@
+- name: Install WP-CLI
+  get_url:
+    url: https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+    dest: /usr/local/bin/wp
+    mode: "0755"
+
+- name: Download WordPress core
+  command: wp core download --path=/var/www/html --allow-root
+  args:
+    creates: /var/www/html/wp-settings.php
+
+- name: Create wp-config.php
+  command: >
+    wp config create --path=/var/www/html --allow-root
+    --dbname={{ db_name }} --dbuser={{ db_user }}
+    --dbpass={{ db_password }} --dbhost=localhost
+  args:
+    creates: /var/www/html/wp-config.php
+  no_log: true
+
+- name: Check whether WordPress is already installed
+  command: wp core is-installed --path=/var/www/html --allow-root
+  register: wp_installed
+  failed_when: false
+  changed_when: false
+
+- name: Install WordPress (site, admin account)
+  command: >
+    wp core install --path=/var/www/html --allow-root
+    --url={{ wp_url }} --title="CCDAD Shop"
+    --admin_user={{ wp_admin_user }} --admin_password={{ wp_admin_password }}
+    --admin_email=admin@example.com --skip-email
+  when: wp_installed.rc != 0
+  no_log: true
+
+- name: Deploy info.php test page
+  copy:
+    src: info.php
+    dest: /var/www/html/info.php
+
+- name: Give the web server ownership of the site
+  file:
+    path: /var/www/html
+    owner: www-data
+    group: www-data
+    recurse: true
+    state: directory
