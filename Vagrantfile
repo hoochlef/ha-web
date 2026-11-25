@@ -1,3 +1,7 @@
+require "json"
+
+lab_network = JSON.parse(File.read(File.join(__dir__, "ansible/group_vars/all/lab-network.json")))["lab_network"]
+
 Vagrant.configure("2") do |config|
   # One Debian 12 box published for both VirtualBox and VMware.
   config.vm.box = "bento/debian-12"
@@ -17,29 +21,25 @@ Vagrant.configure("2") do |config|
 
   config.vm.define "baseline" do |n|
     n.vm.hostname = "baseline"
-      # n.vm.network "private_network", ip: "192.168.56.10"
-    n.vm.network "private_network", ip: "192.168.122.10"
+    n.vm.network "private_network", ip: lab_network.dig("ips", "baseline")
     n.vm.provider("virtualbox") { |vb| vb.memory = 768 }
   end
 
   config.vm.define "web1" do |n|
     n.vm.hostname = "web1"
-    n.vm.network "private_network", ip: "192.168.122.11"
-    # n.vm.network "private_network", ip: "192.168.56.11"
+    n.vm.network "private_network", ip: lab_network.dig("ips", "web1")
     n.vm.provider("virtualbox") { |vb| vb.memory = 768 }
   end
 
   config.vm.define "web2" do |n|
     n.vm.hostname = "web2"
-      # n.vm.network "private_network", ip: "192.168.56.12"
-    n.vm.network "private_network", ip: "192.168.122.12"
+    n.vm.network "private_network", ip: lab_network.dig("ips", "web2")
     n.vm.provider("virtualbox") { |vb| vb.memory = 768 }
   end
 
   config.vm.define "data" do |n|
     n.vm.hostname = "data"
-      # n.vm.network "private_network", ip: "192.168.56.30"
-    n.vm.network "private_network", ip: "192.168.122.30"
+    n.vm.network "private_network", ip: lab_network.dig("ips", "data")
     n.vm.provider("virtualbox") { |vb| vb.memory = 512 }
     n.vm.provider "vmware_desktop" do |vmw|
       vmw.vmx["memsize"] = "512"
