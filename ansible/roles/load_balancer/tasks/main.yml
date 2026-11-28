@@ -1,0 +1,94 @@
+---
+- name: Install HAProxy, Keepalived, and OpenSSL
+  ansible.builtin.apt:
+    name:
+      - haproxy
+      - keepalived
+      - openssl
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Find the interface that routes to the web subnet
+  ansible.builtin.command: "ip -4 route get {{ lab_network.ips.web1 }}"
+  register: vrrp_route
+  changed_when: false
+
+- name: Save the private network interface name
+  ansible.builtin.set_fact:
+    lb_private_interface: "{{ vrrp_route.stdout.split('dev ')[1].split(' ')[0] }}"
+
+- name: Create the HAProxy certificate directory
+  ansible.builtin.file:
+    path: /etc/haproxy/certs
+    state: directory
+    owner: root
+    group: haproxy
+    mode: "0750"
+
+- name: Install the local certificate renewal script
+  ansible.builtin.template:
+    src: renew-certificate.sh.j2
+    dest: /usr/local/sbin/renew-haproxy-certificate
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Install the certificate renewal service
+  ansible.builtin.template:
+    src: renew-haproxy-certificate.service.j2
+    dest: /etc/systemd/system/renew-haproxy-certificate.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload systemd
+
+- name: Install the daily certificate renewal timer
+  ansible.builtin.template:
+    src: renew-haproxy-certificate.timer.j2
+    dest: /etc/systemd/system/renew-haproxy-certificate.timer
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload systemd
+
+- name: Apply pending systemd unit changes
+  ansible.builtin.meta: flush_handlers
+
+- name: Create or renew the local TLS certificate
+  ansible.builtin.command: /usr/local/sbin/renew-haproxy-certificate
+  changed_when: false
+
+- name: Configure HAProxy for HTTPS, health checks, and statistics
+  ansible.builtin.template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    owner: root
+    group: root
+    mode: "0644"
+    validate: haproxy -c -f %s
+  notify: Restart HAProxy
+
+- name: Configure Keepalived VRRP and load balancer health tracking
+  ansible.builtin.template:
+    src: keepalived.conf.j2
+    dest: /etc/keepalived/keepalived.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart Keepalived
+
+- name: Ensure HAProxy and Keepalived are enabled and running
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - haproxy
+    - keepalived
+
+- name: Enable the daily certificate renewal timer
+  ansible.builtin.service:
+    name: renew-haproxy-certificate.timer
+    state: started
+    enabled: true

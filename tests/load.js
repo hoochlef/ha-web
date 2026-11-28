@@ -5,6 +5,8 @@ const network = JSON.parse(open('../ansible/group_vars/all/lab-network.json')).l
 const BASE_URL = __ENV.BASE_URL || `http://${network.ips.web1}`;
 
 export const options = {
+  // The local lab uses self-signed certificates on its HTTPS VIP.
+  insecureSkipTLSVerify: true,
   stages: [
     { duration: '20s', target: 10 },
     { duration: '40s', target: 30 },

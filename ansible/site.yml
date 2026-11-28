@@ -1,0 +1,19 @@
+---
+- name: Configure shared database, sessions, and uploads
+  hosts: data
+  become: true
+  roles:
+    - data
+
+- name: Configure both WordPress web nodes
+  hosts: web
+  become: true
+  serial: 1
+  roles:
+    - web
+
+- name: Configure the redundant load balancers
+  hosts: load_balancers
+  become: true
+  roles:
+    - load_balancer

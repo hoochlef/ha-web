@@ -1,0 +1,4 @@
+ha_vrrp_router_id: 51
+ha_vrrp_auth_pass: haweb42
+ha_vip_cidr: "{{ lab_network.ips.vip }}/24"
+ha_certificate_path: /etc/haproxy/certs/lab.pem
