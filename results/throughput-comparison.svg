@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:27px;font-weight:700}.axis{font-size:14px}.value{font-size:16px;font-weight:700}.note{font-size:14px;fill:#475569}</style>
+<text class="title" x="100" y="45">k6 request throughput</text>
+<line x1="100" y1="405.0" x2="930" y2="405.0" stroke="#e2e8f0"/>
+<text class="axis" x="88" y="410.0" text-anchor="end">0.0</text>
+<line x1="100" y1="345.0" x2="930" y2="345.0" stroke="#e2e8f0"/>
+<text class="axis" x="88" y="350.0" text-anchor="end">4.0</text>
+<line x1="100" y1="285.0" x2="930" y2="285.0" stroke="#e2e8f0"/>
+<text class="axis" x="88" y="290.0" text-anchor="end">8.0</text>
+<line x1="100" y1="225.0" x2="930" y2="225.0" stroke="#e2e8f0"/>
+<text class="axis" x="88" y="230.0" text-anchor="end">12.0</text>
+<line x1="100" y1="165.0" x2="930" y2="165.0" stroke="#e2e8f0"/>
+<text class="axis" x="88" y="170.0" text-anchor="end">16.0</text>
+<line x1="100" y1="105.0" x2="930" y2="105.0" stroke="#e2e8f0"/>
+<text class="axis" x="88" y="110.0" text-anchor="end">20.0</text>
+<rect x="154.0" y="199.9" width="140" height="205.1" rx="5" fill="#64748b"/>
+<text class="value" x="224.0" y="189.9" text-anchor="middle">13.7</text>
+<text class="axis" x="224.0" y="433" text-anchor="middle">Baseline</text>
+<text class="axis" x="224.0" y="455" text-anchor="middle">1097 requests, 0 failed</text>
+<rect x="348.0" y="324.2" width="140" height="80.8" rx="5" fill="#2563eb"/>
+<text class="value" x="418.0" y="314.2" text-anchor="middle">5.4</text>
+<text class="axis" x="418.0" y="433" text-anchor="middle">HA steady</text>
+<text class="axis" x="418.0" y="455" text-anchor="middle">434 requests, 0 failed</text>
+<rect x="542.0" y="280.4" width="140" height="124.6" rx="5" fill="#ea580c"/>
+<text class="value" x="612.0" y="270.4" text-anchor="middle">8.3</text>
+<text class="axis" x="612.0" y="433" text-anchor="middle">Web failure</text>
+<text class="axis" x="612.0" y="455" text-anchor="middle">667 requests, 29 failed</text>
+<rect x="736.0" y="233.4" width="140" height="171.6" rx="5" fill="#16a34a"/>
+<text class="value" x="806.0" y="223.4" text-anchor="middle">11.4</text>
+<text class="axis" x="806.0" y="433" text-anchor="middle">LB failure</text>
+<text class="axis" x="806.0" y="455" text-anchor="middle">921 requests, 19 failed</text>
+<text class="axis" x="25" y="255.0" text-anchor="middle" transform="rotate(-90 25 255.0)">requests per second</text>
+<text class="note" x="100" y="500">30-VU staged tests; the failure runs include their respective handoff intervals.</text>
+</svg>
