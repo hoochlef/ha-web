@@ -19,7 +19,8 @@ Vagrant.configure("2") do |config|
     vmw.vmx["memsize"] = "768"
   end
 
-  config.vm.define "baseline" do |n|
+  # The reference VM is optional; keep it off while the five-node HA stack runs.
+  config.vm.define "baseline", autostart: false do |n|
     n.vm.hostname = "baseline"
     n.vm.network "private_network", ip: lab_network.dig("ips", "baseline")
     n.vm.provider("virtualbox") { |vb| vb.memory = 768 }
@@ -35,6 +36,24 @@ Vagrant.configure("2") do |config|
     n.vm.hostname = "web2"
     n.vm.network "private_network", ip: lab_network.dig("ips", "web2")
     n.vm.provider("virtualbox") { |vb| vb.memory = 768 }
+  end
+
+  config.vm.define "lb1" do |n|
+    n.vm.hostname = "lb1"
+    n.vm.network "private_network", ip: lab_network.dig("ips", "lb1")
+    n.vm.provider("virtualbox") { |vb| vb.memory = 384 }
+    n.vm.provider "vmware_desktop" do |vmw|
+      vmw.vmx["memsize"] = "384"
+    end
+  end
+
+  config.vm.define "lb2" do |n|
+    n.vm.hostname = "lb2"
+    n.vm.network "private_network", ip: lab_network.dig("ips", "lb2")
+    n.vm.provider("virtualbox") { |vb| vb.memory = 384 }
+    n.vm.provider "vmware_desktop" do |vmw|
+      vmw.vmx["memsize"] = "384"
+    end
   end
 
   config.vm.define "data" do |n|

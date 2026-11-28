@@ -1,4 +1,4 @@
-wp_url: "http://{{ lab_network.ips.web1 }}"
+wp_url: "{{ lb_https_url }}"
 php_fpm_service: php8.2-fpm
 php_fpm_socket: /run/php/php8.2-fpm.sock
 php_fpm_ini_dir: /etc/php/8.2/fpm/conf.d

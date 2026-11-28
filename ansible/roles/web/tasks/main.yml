@@ -1,0 +1,149 @@
+---
+- name: Install Nginx, PHP-FPM, Redis session support, and NFS client
+  ansible.builtin.apt:
+    name:
+      - nginx
+      - php-fpm
+      - php-cli
+      - php-mysql
+      - php-xml
+      - php-curl
+      - php-gd
+      - php-mbstring
+      - php-zip
+      - php-redis
+      - nfs-common
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Wait for the shared database to accept connections
+  ansible.builtin.wait_for:
+    host: "{{ db_host }}"
+    port: 3306
+    timeout: 120
+
+- name: Install WP-CLI
+  ansible.builtin.get_url:
+    url: https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+    dest: /usr/local/bin/wp
+    mode: "0755"
+
+- name: Download WordPress core
+  ansible.builtin.command: wp core download --path=/var/www/html --allow-root
+  args:
+    creates: /var/www/html/wp-settings.php
+
+- name: Create wp-config.php for the shared database
+  ansible.builtin.command:
+    argv:
+      - wp
+      - config
+      - create
+      - --path=/var/www/html
+      - --allow-root
+      - "--dbname={{ db_name }}"
+      - "--dbuser={{ db_user }}"
+      - "--dbpass={{ db_password }}"
+      - "--dbhost={{ db_host }}"
+  args:
+    creates: /var/www/html/wp-config.php
+  no_log: true
+
+- name: Check whether the shared WordPress database is installed
+  ansible.builtin.command: wp core is-installed --path=/var/www/html --allow-root
+  register: wp_installed
+  failed_when: false
+  changed_when: false
+
+- name: Install WordPress once using the load-balanced HTTPS URL
+  ansible.builtin.command:
+    argv:
+      - wp
+      - core
+      - install
+      - --path=/var/www/html
+      - --allow-root
+      - "--url={{ wp_url }}"
+      - --title=CCDAD-Shop
+      - "--admin_user={{ wp_admin_user }}"
+      - "--admin_password={{ wp_admin_password }}"
+      - --admin_email=admin@example.com
+      - --skip-email
+  when: wp_installed.rc != 0
+  no_log: true
+
+- name: Deploy the hostname and session demonstration page
+  ansible.builtin.copy:
+    src: info.php
+    dest: /var/www/html/info.php
+    owner: www-data
+    group: www-data
+    mode: "0644"
+
+- name: Ensure WordPress core files are owned by the web service
+  ansible.builtin.file:
+    path: /var/www/html
+    owner: www-data
+    group: www-data
+    recurse: true
+    state: directory
+
+- name: Configure PHP sessions to use shared Redis
+  ansible.builtin.copy:
+    dest: "{{ php_fpm_ini_dir }}/99-ha-web.ini"
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      session.save_handler = redis
+      session.save_path = "tcp://{{ redis_host }}:6379?database=0&prefix=haweb:"
+      session.cookie_secure = 1
+  notify: Restart PHP-FPM
+
+- name: Create the Nginx site configuration
+  ansible.builtin.template:
+    src: nginx-site.conf.j2
+    dest: /etc/nginx/sites-available/ha-web.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart Nginx
+
+- name: Enable the WordPress Nginx site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/ha-web.conf
+    dest: /etc/nginx/sites-enabled/ha-web.conf
+    state: link
+  notify: Restart Nginx
+
+- name: Remove the default Nginx site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Restart Nginx
+
+- name: Ensure Nginx and PHP-FPM are enabled and running
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - "{{ php_fpm_service }}"
+    - nginx
+
+- name: Ensure the uploads mount point exists
+  ansible.builtin.file:
+    path: "{{ nfs_mount }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0775"
+
+- name: Mount the shared uploads directory
+  ansible.builtin.mount:
+    path: "{{ nfs_mount }}"
+    src: "{{ nfs_server }}:{{ nfs_export }}"
+    fstype: nfs
+    opts: rw,_netdev,vers=4
+    state: mounted

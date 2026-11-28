@@ -1,0 +1,34 @@
+global_defs {
+    router_id {{ inventory_hostname | upper }}
+    enable_script_security
+}
+
+vrrp_script check_haproxy {
+    script "/usr/bin/systemctl is-active --quiet haproxy"
+    interval 2
+    fall 2
+    rise 1
+    weight -60
+}
+
+vrrp_instance VI_{{ ha_vrrp_router_id }} {
+    state {{ 'MASTER' if inventory_hostname == 'lb1' else 'BACKUP' }}
+    interface {{ lb_private_interface }}
+    virtual_router_id {{ ha_vrrp_router_id }}
+    priority {{ lb_priority }}
+    advert_int 1
+    unicast_src_ip {{ lab_network.ips[inventory_hostname] }}
+    unicast_peer {
+        {{ lb_peer_ip }}
+    }
+    authentication {
+        auth_type PASS
+        auth_pass {{ ha_vrrp_auth_pass }}
+    }
+    virtual_ipaddress {
+        {{ ha_vip_cidr }} dev {{ lb_private_interface }}
+    }
+    track_script {
+        check_haproxy
+    }
+}

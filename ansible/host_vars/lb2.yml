@@ -1,0 +1,3 @@
+ansible_host: "{{ lab_network.ips.lb2 }}"
+lb_priority: 100
+lb_peer_ip: "{{ lab_network.ips.lb1 }}"

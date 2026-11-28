@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+certificate="{{ ha_certificate_path }}"
+certificate_dir="$(dirname "$certificate")"
+temporary_dir="$(mktemp -d "$certificate_dir/.renew.XXXXXX")"
+trap 'rm -rf "$temporary_dir"' EXIT
+
+if [ -s "$certificate" ] && openssl x509 -checkend 604800 -noout -in "$certificate"; then
+    exit 0
+fi
+
+openssl req -x509 -nodes -newkey rsa:2048 -days 30 \
+    -keyout "$temporary_dir/key.pem" \
+    -out "$temporary_dir/cert.pem" \
+    -subj "/CN=ha-web.local" \
+    -addext "subjectAltName=IP:{{ lab_network.ips.vip }},DNS:ha-web.local"
+cat "$temporary_dir/cert.pem" "$temporary_dir/key.pem" > "$temporary_dir/lab.pem"
+chmod 0640 "$temporary_dir/lab.pem"
+chown root:haproxy "$temporary_dir/lab.pem"
+mv "$temporary_dir/lab.pem" "$certificate"
+
+if systemctl is-active --quiet haproxy; then
+    systemctl reload haproxy
+fi
