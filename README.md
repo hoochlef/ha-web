@@ -28,6 +28,10 @@ Addresses are defined in [`ansible/group_vars/all/lab-network.json`](ansible/gro
 
 The data node is a single point of failure: this lab does not replicate or fail over MariaDB, Redis, or NFS. The TLS certificate is self-signed and is not trusted by public browsers.
 
+### TLS certificate lifecycle
+
+HAProxy terminates TLS on port `443` and redirects HTTP on port `80` to HTTPS. The current lab role creates a 30-day self-signed certificate with the VIP in its subject alternative names. A persistent systemd timer checks it daily and replaces it when it has seven days or less remaining; the renewal script atomically installs the new PEM file and reloads HAProxy. This is automatic renewal for the isolated lab certificate, not ACME or a publicly trusted certificate. Each load balancer manages its local certificate independently.
+
 ## Prerequisites
 
 - Windows 11 with VMware Workstation and the Vagrant VMware Desktop provider, or a compatible Vagrant/VMware host.
@@ -122,6 +126,7 @@ Treat result files as observations from their recorded run, not as promises of f
 
 - MariaDB, Redis, and NFS share one data VM and have no redundancy in this lab.
 - The TLS certificate is self-signed.
+- The self-signed certificate is generated independently on each load balancer; a VIP failover can therefore present a different certificate fingerprint.
 - Private-network routing from WSL2 depends on the WSL networking mode and Windows host configuration.
 - Load-test results depend on host resources and VM contention; p95 thresholds can fail even when no HTTP request fails.
 - The baseline and HA workloads are comparable only when run with the same test profile, target capacity, and host conditions.

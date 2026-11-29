@@ -62,6 +62,30 @@ ANSIBLE_CONFIG=ansible/ansible.cfg ANSIBLE_VAULT_PASSWORD_FILE=ansible/.vault_pa
   ansible-playbook -i ansible/inventory-vmware.ini ansible/baseline.yml
 ```
 
+## TLS termination and certificate renewal
+
+HAProxy terminates client TLS on port `443`; port `80` redirects to HTTPS, and backend traffic to the web nodes uses HTTP on the isolated lab network. The load-balancer role creates a 30-day self-signed certificate containing the VIP address in its subject alternative names. A persistent systemd timer checks daily. When the certificate has seven days or less remaining (or is missing/invalid), the renewal script creates a replacement, atomically installs the combined certificate/key PEM, and reloads HAProxy if it is active.
+
+This is automatic renewal of a lab self-signed certificate, not a public CA or ACME integration. The two load balancers currently generate certificates independently, so a VIP failover can present a different certificate fingerprint and cause a browser warning. Do not use this certificate setup for an internet-facing service.
+
+Inspect the timer and the certificate on each load balancer from WSL:
+
+```bash
+export ANSIBLE_CONFIG=ansible/ansible.cfg
+export ANSIBLE_VAULT_PASSWORD_FILE=ansible/.vault_pass
+
+for host in lb1 lb2; do
+  ansible "$host" -i ansible/inventory-vmware.ini -b -m command \
+    -a 'systemctl is-enabled renew-haproxy-certificate.timer && systemctl is-active renew-haproxy-certificate.timer'
+  ansible "$host" -i ansible/inventory-vmware.ini -b -m command \
+    -a 'openssl x509 -in /etc/haproxy/certs/lab.pem -noout -subject -issuer -dates -ext subjectAltName'
+  ansible "$host" -i ansible/inventory-vmware.ini -b -m command \
+    -a 'haproxy -c -f /etc/haproxy/haproxy.cfg && systemctl is-active haproxy'
+done
+```
+
+The dashboard/browser probe allows the self-signed certificate only for the configured VIP origin. `curl -k` is used by lab checks; avoid disabling certificate verification globally.
+
 ## Safe prechecks and NFS validation
 
 ### Cluster prechecks
