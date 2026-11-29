@@ -14,10 +14,13 @@ defaults
     mode http
     option httplog
     option dontlognull
-    timeout connect 5s
+    option redispatch
+    option abortonclose
+    timeout connect 2s
     timeout client 30s
     timeout server 30s
-    retries 3
+    timeout check 1s
+    retries 1
 
 frontend web_http
     bind *:80
@@ -37,8 +40,8 @@ backend wordpress_web
     balance roundrobin
     option httpchk GET /healthz
     http-check expect status 200
-    server web1 {{ lab_network.ips.web1 }}:80 check inter 2s fall 3 rise 2
-    server web2 {{ lab_network.ips.web2 }}:80 check inter 2s fall 3 rise 2
+    server web1 {{ lab_network.ips.web1 }}:80 check inter 500ms fastinter 200ms fall 2 rise 2
+    server web2 {{ lab_network.ips.web2 }}:80 check inter 500ms fastinter 200ms fall 2 rise 2
 
 listen statistics
     bind *:8404

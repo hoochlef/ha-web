@@ -5,7 +5,8 @@ global_defs {
 
 vrrp_script check_haproxy {
     script "/usr/bin/systemctl is-active --quiet haproxy"
-    interval 2
+    interval 1
+    timeout 1
     fall 2
     rise 1
     weight -60
