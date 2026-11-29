@@ -1,82 +1,127 @@
-# High-Availability Web Hosting Lab
+# CCDAD-Shop High-Availability Lab
 
-This repository implements Project 04, a local high-availability web hosting lab. It deploys WordPress on two web servers behind two redundant HAProxy load balancers. Keepalived manages a virtual IP address (VIP). Redis shares PHP sessions between web servers, and NFS shares WordPress uploads.
+CCDAD-Shop is a local WordPress and reliability-engineering lab. It runs two Nginx/PHP-FPM web nodes behind two HAProxy load balancers. Keepalived moves a virtual IP (VIP) between the load balancers. MariaDB, Redis, and NFS run on one shared data node.
+
+This repository is intended for coursework and testing on a private virtual network. It is not a production deployment and contains no production customer data.
 
 ## Architecture
 
-| Role | Services | Current address |
+| Node | Role | Private address |
 | --- | --- | --- |
-| Load balancers | HAProxy, Keepalived, TLS | `lb1` `192.168.122.21`; `lb2` `192.168.122.22`; VIP `192.168.122.100` |
-| Web servers | Nginx, PHP-FPM, WordPress | `web1` `192.168.122.11`; `web2` `192.168.122.12` |
-| Shared data | MariaDB, Redis, NFS | `data` `192.168.122.30` |
-| Optional baseline | Apache, mod_php, WordPress | `baseline` `192.168.122.10` |
+| `lb1` | HAProxy, Keepalived, TLS; preferred initial VIP owner | `192.168.122.21` |
+| `lb2` | HAProxy, Keepalived, TLS; standby VIP owner | `192.168.122.22` |
+| VIP | HTTPS entry point | `192.168.122.100` |
+| `web1` | Nginx, PHP-FPM, WordPress | `192.168.122.11` |
+| `web2` | Nginx, PHP-FPM, WordPress | `192.168.122.12` |
+| `data` | MariaDB, Redis, NFS server | `192.168.122.30` |
+| `baseline` | Optional Apache/mod_php comparison VM | `192.168.122.10` |
 
-The addresses above come from [`ansible/group_vars/all/lab-network.json`](ansible/group_vars/all/lab-network.json). The baseline VM is excluded from the default Vagrant startup.
+Addresses are defined in [`ansible/group_vars/all/lab-network.json`](ansible/group_vars/all/lab-network.json). The default HA lab consists of five Debian 12 VMs. `baseline` is optional and excluded from the default Vagrant startup. The Vagrantfile defines NAT plus a private network; its private adapter uses `auto_config: false`, so confirm the guest's private interface has the expected address before using the Ansible inventory.
 
-## How high availability works
+### Request and shared-state flow
 
-- HAProxy distributes HTTPS requests across `web1` and `web2`. It checks each server's `/healthz` endpoint every two seconds and removes an unhealthy server after three failed checks.
-- Keepalived uses VRRP to move the VIP between `lb1` and `lb2` if the active load balancer fails.
-- PHP-FPM stores sessions in Redis on the shared data VM, so either web server can read the same PHP session. HAProxy itself does not configure sticky sessions.
-- NFS stores WordPress uploads in a directory shared by both web servers.
-- HAProxy terminates TLS. The lab creates a self-signed certificate and checks it daily for renewal; it is not a publicly trusted certificate.
+1. A browser connects over HTTPS to the VIP. HAProxy terminates TLS and distributes requests to the web nodes.
+2. HAProxy checks `/healthz` on each web node. The endpoint checks PHP execution, MariaDB, Redis, and that the uploads mount path exists. The supervision page's NFS test separately verifies temporary write/read/delete operations.
+3. PHP sessions are stored in Redis so a session can continue when requests land on different web nodes.
+4. WordPress uploads are written to the NFS export `/srv/nfs/wordpress-uploads`, mounted at `/var/www/html/wp-content/uploads` on both web nodes.
+5. Keepalived uses VRRP to transfer the VIP if the active load balancer becomes unhealthy.
 
-MariaDB, Redis, and NFS currently run on one data VM. The project does not provide failover for that VM.
+The data node is a single point of failure: this lab does not replicate or fail over MariaDB, Redis, or NFS. The TLS certificate is self-signed and is not trusted by public browsers.
 
-## Deploy with Vagrant and Ansible
+## Prerequisites
 
-The default Vagrant provider is VirtualBox. Start the shared data VM first, then the remaining default VMs:
+- Windows 11 with VMware Workstation and the Vagrant VMware Desktop provider, or a compatible Vagrant/VMware host.
+- WSL2 Ubuntu for Ansible and the SRE scripts. Install Vagrant, Ansible, Python 3, `curl`, SSH, and k6 in the environment where commands will run.
+- Enough host memory for the five VMs and the host OS. The VMware definitions allocate about 2.75 GiB to the default VMs; the optional baseline adds 768 MiB.
+- Ansible SSH keys readable from WSL. `ansible/inventory-vmware.ini` currently references `/home/asus_vivobook/.ssh/vagrant-keys/`. Adjust the inventory paths for your WSL account as needed. Keep private keys and the Vault password file private; never paste or commit their contents.
+- A working host-only VMware network matching `192.168.122.0/24`. Check for overlapping VPN, LAN, WSL, or other VM networks.
 
-```sh
-vagrant up data
-vagrant up --no-parallel
+WSL2 NAT networking may not route to VMware's VMnet1 host-only subnet. First test the VIP and guest addresses from Windows. If Windows can connect but WSL cannot, inspect WSL's network mode and routes before changing VM configuration.
+
+## Start and provision the lab
+
+From Windows PowerShell at the repository root, start the data node before the web nodes:
+
+```powershell
+vagrant up --provider=vmware_desktop data
+vagrant up --provider=vmware_desktop --no-parallel web1 web2 lb1 lb2
 ```
 
-Provision the high-availability stack from the repository root:
+Provision the HA stack from WSL:
 
-```sh
-ansible-playbook -i ansible/inventory.ini ansible/site.yml
+```bash
+ANSIBLE_CONFIG=ansible/ansible.cfg ANSIBLE_VAULT_PASSWORD_FILE=ansible/.vault_pass \
+  ansible-playbook -i ansible/inventory-vmware.ini ansible/site.yml
 ```
 
-The optional single-server baseline is provisioned separately:
+The playbook configures the data services first, then web nodes one at a time, and finally both load balancers. It installs WordPress, configures the shared Redis session handler and NFS mount, and deploys the health and demonstration pages. Vagrant startup and Ansible provisioning are separate steps in this project.
 
-```sh
-vagrant up baseline
-ansible-playbook -i ansible/inventory.ini ansible/baseline.yml
+For the optional comparison VM, start it from Windows PowerShell, then provision it from WSL:
+
+```powershell
+vagrant up --provider=vmware_desktop baseline
 ```
 
-## Access
+```bash
+ANSIBLE_CONFIG=ansible/ansible.cfg ANSIBLE_VAULT_PASSWORD_FILE=ansible/.vault_pass \
+  ansible-playbook -i ansible/inventory-vmware.ini ansible/baseline.yml
+```
+
+Before running Ansible, ensure the inventory's SSH key paths and `ansible/.vault_pass` match your local WSL setup. Do not put passwords or key material in this README.
+
+## Access the application
 
 - WordPress: <https://192.168.122.100/>
-- Web node and PHP session check: <https://192.168.122.100/info.php>
-- HAProxy statistics on `lb1`: <http://192.168.122.21:8404/>
-- HAProxy statistics on `lb2`: <http://192.168.122.22:8404/>
+- WordPress administration: <https://192.168.122.100/wp-admin/>
+- HA supervision plugin: **Supervision CCDAD-Shop** in the administration menu (install with the command below if it is not present).
+- Health endpoint: <https://192.168.122.100/healthz>
+- Shared PHP session demonstration: <https://192.168.122.100/info.php>
+- HAProxy statistics: <http://192.168.122.21:8404/> and <http://192.168.122.22:8404/>
+- HA demonstration portal: <http://192.168.122.11/ha-demo/> or <http://192.168.122.12/ha-demo/>
 
-The local TLS certificate is self-signed, so a browser will show a certificate warning. The `info.php` check displays the responding web host and increments a counter stored in the shared PHP session.
+The browser will warn about the lab's self-signed certificate. The supervision probe allows that certificate only for the configured VIP origin; do not disable TLS verification globally.
 
-## Load and failover tests
+## Install the supervision plugin
 
-The basic k6 scenario is in [`tests/load.js`](tests/load.js). It sends requests to the WordPress home page and measures request failures and latency. The script skips TLS verification for the lab certificate.
+From WSL at the repository root, with both web nodes reachable and the Vault password file configured:
 
-For the repeatable SRE scenarios, see [`docs/sre/README.md`](docs/sre/README.md). Those scripts use the VMware inventory and the current `192.168.122.x` network. They run load tests, simulate web and load-balancer failures, and perform a rolling update. Failure and update scenarios affect running services; use the documented preconditions and confirmation prompts.
+```bash
+bash scripts/sre/install-wordpress-plugin.sh
+```
 
-## Recorded results
+The script copies the local plugin source and configuration to both web nodes, prepares its upload directory, activates it in WordPress, and checks activation. The administration page provides a functional home-page probe, HA session-continuity check with a masked Redis-backed session fingerprint, live node/service status, temporary MariaDB CRUD and Redis SET/GET/DEL checks, an NFS write/read/delete probe, and a persistent test-product catalogue. Its upload form accepts JPG, PNG, GIF, PDF, and TXT files up to 5 MiB in the shared uploads directory.
 
-The tracked results under `results/` are historical measurements. They were collected against `192.168.56.100`, while the current Vagrant and Ansible configuration uses `192.168.122.x`. Do not treat those measurements as a fresh run of the current configuration.
+## Tests and operations
 
-| Scenario | Requests | Failed | Observed availability | p95 latency |
-| --- | ---: | ---: | ---: | ---: |
-| Baseline (historical) | 1,097 | 0 | 100.00% | 1.32 s |
-| HA, steady load | 434 | 0 | 100.00% | 5.45 s |
-| `web1` halted during load | 667 | 29 | 95.65% | 2.40 s |
-| `lb1` paused during load | 921 | 19 | 97.94% | 1.65 s |
+Run the non-disruptive SRE prechecks first:
 
-Observed availability is calculated as `(requests - failed requests) / requests * 100`. The two failover runs recorded request failures, so these observations do not meet the 99.9% availability target. The baseline and HA runs were not a controlled performance comparison; the recorded HA p95 latency was higher than the historical baseline p95. These short tests do not establish monthly availability.
+```bash
+bash scripts/sre/00-prechecks.sh
+```
 
-Charts and source summaries are in `results/`. The historical chart files are `latency-comparison.svg`, `throughput-comparison.svg`, and `availability-comparison.svg`.
+The project includes k6 load scenarios, failover tests for each web and load-balancer node, a rolling update, NFS verification, and result analysis. Start with [`docs/sre/README.md`](docs/sre/README.md) for prerequisites, scenario order, confirmation prompts, effects, and commands. Failure and rolling-update scripts deliberately stop services or drain nodes; they are not read-only diagnostics. Do not run them against a system you cannot interrupt.
 
-## Project limits
+The lightweight k6 scenario is [`tests/load.js`](tests/load.js). Local PHP helper tests are in [`tests/test_supervision.py`](tests/test_supervision.py) and require PHP CLI and pytest. Example result files and graphs are stored under `results/` and `results/sre/`.
 
-- The data VM is a single point of failure.
-- The lab TLS certificate is self-signed.
-- The historical results use an older network address range than the current configuration.
+## Repository map
+
+```text
+ansible/                 Inventory, playbooks, roles, and templates
+scripts/sre/             Prechecks, deployment, NFS check, benchmarks, failover
+wordpress-plugins/       Local CCDAD-Shop supervision plugin
+tests/                   k6 load scenario and PHP helper tests
+docs/sre/                SRE scenario guide
+results/                 Captured reports, metrics, and charts
+```
+
+## Results and interpretation
+
+Treat result files as observations from their recorded run, not as promises of future availability. Some older summaries use the former `192.168.56.x` network while the current inventory uses `192.168.122.x`; compare only runs with matching configuration and workload. Availability is measured over each short test window as `(requests - failed requests) / requests`. A short benchmark does not establish monthly availability or a production SLO.
+
+## Known limitations
+
+- MariaDB, Redis, and NFS share one data VM and have no redundancy in this lab.
+- The TLS certificate is self-signed.
+- Private-network routing from WSL2 depends on the WSL networking mode and Windows host configuration.
+- Load-test results depend on host resources and VM contention; p95 thresholds can fail even when no HTTP request fails.
+- The baseline and HA workloads are comparable only when run with the same test profile, target capacity, and host conditions.
