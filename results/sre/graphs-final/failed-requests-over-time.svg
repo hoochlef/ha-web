@@ -1,0 +1,1632 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:22px;font-weight:700;fill:#0f172a}.subtitle{font-size:13px;fill:#64748b}.axis{font-size:13px;fill:#475569}.value{font-size:15px;font-weight:700}.note{font-size:12px;fill:#94a3b8}.slo{font-size:12px;fill:#dc2626;font-weight:600}</style>
+<text class="title" x="110" y="42">Échecs par tranche de 5 s</text>
+<text class="subtitle" x="110" y="62">SLO : 99.9% — Projet 04 CCDAD · ISET Sousse</text>
+<rect x="110" y="115" width="900" height="310" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+<line x1="110" y1="425.0" x2="1010" y2="425.0" stroke="#94a3b8" stroke-dasharray=""/>
+<text class="axis" x="102" y="429.0" text-anchor="end">0.0</text>
+<line x1="110" y1="373.3" x2="1010" y2="373.3" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="377.3" text-anchor="end">5.2</text>
+<line x1="110" y1="321.7" x2="1010" y2="321.7" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="325.7" text-anchor="end">10.3</text>
+<line x1="110" y1="270.0" x2="1010" y2="270.0" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="274.0" text-anchor="end">15.5</text>
+<line x1="110" y1="218.3" x2="1010" y2="218.3" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="222.3" text-anchor="end">20.7</text>
+<line x1="110" y1="166.7" x2="1010" y2="166.7" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="170.7" text-anchor="end">25.9</text>
+<line x1="110" y1="115.0" x2="1010" y2="115.0" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="119.0" text-anchor="end">31.0</text>
+<defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="110.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g0)"/>
+<text class="value" x="111.8" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="111.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="111.8" y="465" text-anchor="middle" font-size="11">38 req · 0 ✗</text>
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="113.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g1)"/>
+<text class="value" x="114.6" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="114.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="114.6" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="116.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g2)"/>
+<text class="value" x="117.4" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="117.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="117.4" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="119.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g3)"/>
+<text class="value" x="120.2" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="120.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="120.2" y="465" text-anchor="middle" font-size="11">42 req · 0 ✗</text>
+<defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="122.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g4)"/>
+<text class="value" x="123.0" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="123.0" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="123.0" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="124.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g5)"/>
+<text class="value" x="125.8" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="125.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="125.8" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="127.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g6)"/>
+<text class="value" x="128.5" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="128.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="128.5" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="130.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g7)"/>
+<text class="value" x="131.3" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="131.3" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="131.3" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="133.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g8)"/>
+<text class="value" x="134.1" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="134.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="134.1" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="135.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g9)"/>
+<text class="value" x="136.9" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="136.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="136.9" y="465" text-anchor="middle" font-size="11">62 req · 0 ✗</text>
+<defs><linearGradient id="g10" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="138.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g10)"/>
+<text class="value" x="139.7" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="139.7" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="139.7" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g11" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="141.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g11)"/>
+<text class="value" x="142.5" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="142.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="142.5" y="465" text-anchor="middle" font-size="11">77 req · 0 ✗</text>
+<defs><linearGradient id="g12" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="144.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g12)"/>
+<text class="value" x="145.3" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="145.3" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="145.3" y="465" text-anchor="middle" font-size="11">73 req · 0 ✗</text>
+<defs><linearGradient id="g13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="147.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g13)"/>
+<text class="value" x="148.1" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="148.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="148.1" y="465" text-anchor="middle" font-size="11">74 req · 0 ✗</text>
+<defs><linearGradient id="g14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="149.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g14)"/>
+<text class="value" x="150.9" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="150.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="150.9" y="465" text-anchor="middle" font-size="11">57 req · 0 ✗</text>
+<defs><linearGradient id="g15" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="152.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g15)"/>
+<text class="value" x="153.7" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="153.7" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="153.7" y="465" text-anchor="middle" font-size="11">28 req · 0 ✗</text>
+<defs><linearGradient id="g16" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="155.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g16)"/>
+<text class="value" x="156.5" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="156.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="156.5" y="465" text-anchor="middle" font-size="11">42 req · 0 ✗</text>
+<defs><linearGradient id="g17" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="158.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g17)"/>
+<text class="value" x="159.3" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="159.3" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="159.3" y="465" text-anchor="middle" font-size="11">54 req · 0 ✗</text>
+<defs><linearGradient id="g18" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="161.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g18)"/>
+<text class="value" x="162.1" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="162.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="162.1" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g19" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="163.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g19)"/>
+<text class="value" x="164.9" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="164.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="164.9" y="465" text-anchor="middle" font-size="11">69 req · 0 ✗</text>
+<defs><linearGradient id="g20" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="166.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g20)"/>
+<text class="value" x="167.6" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="167.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="167.6" y="465" text-anchor="middle" font-size="11">73 req · 0 ✗</text>
+<defs><linearGradient id="g21" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="169.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g21)"/>
+<text class="value" x="170.4" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="170.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="170.4" y="465" text-anchor="middle" font-size="11">84 req · 0 ✗</text>
+<defs><linearGradient id="g22" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="172.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g22)"/>
+<text class="value" x="173.2" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="173.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="173.2" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g23" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="175.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g23)"/>
+<text class="value" x="176.0" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="176.0" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="176.0" y="465" text-anchor="middle" font-size="11">68 req · 0 ✗</text>
+<defs><linearGradient id="g24" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="177.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g24)"/>
+<text class="value" x="178.8" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="178.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="178.8" y="465" text-anchor="middle" font-size="11">40 req · 0 ✗</text>
+<defs><linearGradient id="g25" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="180.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g25)"/>
+<text class="value" x="181.6" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="181.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="181.6" y="465" text-anchor="middle" font-size="11">17 req · 0 ✗</text>
+<defs><linearGradient id="g26" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="183.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g26)"/>
+<text class="value" x="184.4" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="184.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="184.4" y="465" text-anchor="middle" font-size="11">32 req · 0 ✗</text>
+<defs><linearGradient id="g27" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="186.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g27)"/>
+<text class="value" x="187.2" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="187.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="187.2" y="465" text-anchor="middle" font-size="11">52 req · 0 ✗</text>
+<defs><linearGradient id="g28" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="189.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g28)"/>
+<text class="value" x="190.0" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="190.0" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="190.0" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g29" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="191.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g29)"/>
+<text class="value" x="192.8" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="192.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="192.8" y="465" text-anchor="middle" font-size="11">50 req · 0 ✗</text>
+<defs><linearGradient id="g30" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="194.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g30)"/>
+<text class="value" x="195.6" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="195.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="195.6" y="465" text-anchor="middle" font-size="11">29 req · 0 ✗</text>
+<defs><linearGradient id="g31" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="197.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g31)"/>
+<text class="value" x="198.4" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="198.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="198.4" y="465" text-anchor="middle" font-size="11">19 req · 0 ✗</text>
+<defs><linearGradient id="g32" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="200.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g32)"/>
+<text class="value" x="201.2" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="201.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="201.2" y="465" text-anchor="middle" font-size="11">36 req · 0 ✗</text>
+<defs><linearGradient id="g33" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="202.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g33)"/>
+<text class="value" x="203.9" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="203.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="203.9" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g34" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="205.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g34)"/>
+<text class="value" x="206.7" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="206.7" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="206.7" y="465" text-anchor="middle" font-size="11">56 req · 0 ✗</text>
+<defs><linearGradient id="g35" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="208.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g35)"/>
+<text class="value" x="209.5" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="209.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="209.5" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g36" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="211.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g36)"/>
+<text class="value" x="212.3" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="212.3" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="212.3" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g37" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="214.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g37)"/>
+<text class="value" x="215.1" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="215.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="215.1" y="465" text-anchor="middle" font-size="11">51 req · 0 ✗</text>
+<defs><linearGradient id="g38" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="216.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g38)"/>
+<text class="value" x="217.9" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="217.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="217.9" y="465" text-anchor="middle" font-size="11">58 req · 0 ✗</text>
+<defs><linearGradient id="g39" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="219.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g39)"/>
+<text class="value" x="220.7" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="220.7" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="220.7" y="465" text-anchor="middle" font-size="11">57 req · 0 ✗</text>
+<defs><linearGradient id="g40" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="222.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g40)"/>
+<text class="value" x="223.5" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="223.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="223.5" y="465" text-anchor="middle" font-size="11">48 req · 0 ✗</text>
+<defs><linearGradient id="g41" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="225.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g41)"/>
+<text class="value" x="226.3" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="226.3" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="226.3" y="465" text-anchor="middle" font-size="11">52 req · 0 ✗</text>
+<defs><linearGradient id="g42" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="228.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g42)"/>
+<text class="value" x="229.1" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="229.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="229.1" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g43" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="230.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g43)"/>
+<text class="value" x="231.9" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="231.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="231.9" y="465" text-anchor="middle" font-size="11">72 req · 0 ✗</text>
+<defs><linearGradient id="g44" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="233.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g44)"/>
+<text class="value" x="234.7" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="234.7" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="234.7" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g45" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="236.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g45)"/>
+<text class="value" x="237.5" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="237.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="237.5" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g46" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="239.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g46)"/>
+<text class="value" x="240.3" y="414.0" text-anchor="middle" fill="#64748b">0.0</text>
+<text class="axis" x="240.3" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="240.3" y="465" text-anchor="middle" font-size="11">21 req · 0 ✗</text>
+<defs><linearGradient id="g47" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="242.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g47)"/>
+<text class="value" x="243.0" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="243.0" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="243.0" y="465" text-anchor="middle" font-size="11">37 req · 0 ✗</text>
+<defs><linearGradient id="g48" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="244.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g48)"/>
+<text class="value" x="245.8" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="245.8" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="245.8" y="465" text-anchor="middle" font-size="11">41 req · 0 ✗</text>
+<defs><linearGradient id="g49" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="247.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g49)"/>
+<text class="value" x="248.6" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="248.6" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="248.6" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g50" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="250.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g50)"/>
+<text class="value" x="251.4" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="251.4" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="251.4" y="465" text-anchor="middle" font-size="11">58 req · 0 ✗</text>
+<defs><linearGradient id="g51" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="253.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g51)"/>
+<text class="value" x="254.2" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="254.2" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="254.2" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g52" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="256.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g52)"/>
+<text class="value" x="257.0" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="257.0" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="257.0" y="465" text-anchor="middle" font-size="11">30 req · 0 ✗</text>
+<defs><linearGradient id="g53" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="258.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g53)"/>
+<text class="value" x="259.8" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="259.8" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="259.8" y="465" text-anchor="middle" font-size="11">39 req · 0 ✗</text>
+<defs><linearGradient id="g54" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="261.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g54)"/>
+<text class="value" x="262.6" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="262.6" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="262.6" y="465" text-anchor="middle" font-size="11">53 req · 0 ✗</text>
+<defs><linearGradient id="g55" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="264.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g55)"/>
+<text class="value" x="265.4" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="265.4" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="265.4" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g56" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="267.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g56)"/>
+<text class="value" x="268.2" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="268.2" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="268.2" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g57" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="270.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g57)"/>
+<text class="value" x="271.0" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="271.0" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="271.0" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g58" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="272.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g58)"/>
+<text class="value" x="273.8" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="273.8" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="273.8" y="465" text-anchor="middle" font-size="11">28 req · 0 ✗</text>
+<defs><linearGradient id="g59" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="275.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g59)"/>
+<text class="value" x="276.6" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="276.6" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="276.6" y="465" text-anchor="middle" font-size="11">34 req · 0 ✗</text>
+<defs><linearGradient id="g60" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="278.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g60)"/>
+<text class="value" x="279.3" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="279.3" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="279.3" y="465" text-anchor="middle" font-size="11">40 req · 0 ✗</text>
+<defs><linearGradient id="g61" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="281.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g61)"/>
+<text class="value" x="282.1" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="282.1" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="282.1" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g62" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="283.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g62)"/>
+<text class="value" x="284.9" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="284.9" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="284.9" y="465" text-anchor="middle" font-size="11">16 req · 0 ✗</text>
+<defs><linearGradient id="g63" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="286.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g63)"/>
+<text class="value" x="287.7" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="287.7" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="287.7" y="465" text-anchor="middle" font-size="11">25 req · 0 ✗</text>
+<defs><linearGradient id="g64" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="289.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g64)"/>
+<text class="value" x="290.5" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="290.5" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="290.5" y="465" text-anchor="middle" font-size="11">51 req · 0 ✗</text>
+<defs><linearGradient id="g65" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="292.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g65)"/>
+<text class="value" x="293.3" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="293.3" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="293.3" y="465" text-anchor="middle" font-size="11">58 req · 0 ✗</text>
+<defs><linearGradient id="g66" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="295.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g66)"/>
+<text class="value" x="296.1" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="296.1" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="296.1" y="465" text-anchor="middle" font-size="11">38 req · 0 ✗</text>
+<defs><linearGradient id="g67" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="297.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g67)"/>
+<text class="value" x="298.9" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="298.9" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="298.9" y="465" text-anchor="middle" font-size="11">41 req · 0 ✗</text>
+<defs><linearGradient id="g68" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="300.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g68)"/>
+<text class="value" x="301.7" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="301.7" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="301.7" y="465" text-anchor="middle" font-size="11">53 req · 0 ✗</text>
+<defs><linearGradient id="g69" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="303.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g69)"/>
+<text class="value" x="304.5" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="304.5" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="304.5" y="465" text-anchor="middle" font-size="11">40 req · 0 ✗</text>
+<defs><linearGradient id="g70" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="306.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g70)"/>
+<text class="value" x="307.3" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="307.3" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="307.3" y="465" text-anchor="middle" font-size="11">52 req · 0 ✗</text>
+<defs><linearGradient id="g71" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="309.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g71)"/>
+<text class="value" x="310.1" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="310.1" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="310.1" y="465" text-anchor="middle" font-size="11">62 req · 0 ✗</text>
+<defs><linearGradient id="g72" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="311.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g72)"/>
+<text class="value" x="312.9" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="312.9" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="312.9" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g73" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="314.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g73)"/>
+<text class="value" x="315.7" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="315.7" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="315.7" y="465" text-anchor="middle" font-size="11">50 req · 0 ✗</text>
+<defs><linearGradient id="g74" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="317.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g74)"/>
+<text class="value" x="318.4" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="318.4" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="318.4" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g75" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="320.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g75)"/>
+<text class="value" x="321.2" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="321.2" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="321.2" y="465" text-anchor="middle" font-size="11">53 req · 0 ✗</text>
+<defs><linearGradient id="g76" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="323.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g76)"/>
+<text class="value" x="324.0" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="324.0" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="324.0" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g77" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="325.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g77)"/>
+<text class="value" x="326.8" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="326.8" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="326.8" y="465" text-anchor="middle" font-size="11">38 req · 0 ✗</text>
+<defs><linearGradient id="g78" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="328.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g78)"/>
+<text class="value" x="329.6" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="329.6" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="329.6" y="465" text-anchor="middle" font-size="11">24 req · 0 ✗</text>
+<defs><linearGradient id="g79" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="331.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g79)"/>
+<text class="value" x="332.4" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="332.4" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="332.4" y="465" text-anchor="middle" font-size="11">33 req · 0 ✗</text>
+<defs><linearGradient id="g80" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="334.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g80)"/>
+<text class="value" x="335.2" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="335.2" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="335.2" y="465" text-anchor="middle" font-size="11">58 req · 0 ✗</text>
+<defs><linearGradient id="g81" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="337.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g81)"/>
+<text class="value" x="338.0" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="338.0" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="338.0" y="465" text-anchor="middle" font-size="11">80 req · 0 ✗</text>
+<defs><linearGradient id="g82" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="339.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g82)"/>
+<text class="value" x="340.8" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="340.8" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="340.8" y="465" text-anchor="middle" font-size="11">99 req · 0 ✗</text>
+<defs><linearGradient id="g83" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="342.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g83)"/>
+<text class="value" x="343.6" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="343.6" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="343.6" y="465" text-anchor="middle" font-size="11">77 req · 0 ✗</text>
+<defs><linearGradient id="g84" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="345.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g84)"/>
+<text class="value" x="346.4" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="346.4" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="346.4" y="465" text-anchor="middle" font-size="11">53 req · 0 ✗</text>
+<defs><linearGradient id="g85" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="348.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g85)"/>
+<text class="value" x="349.2" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="349.2" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="349.2" y="465" text-anchor="middle" font-size="11">53 req · 0 ✗</text>
+<defs><linearGradient id="g86" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="351.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g86)"/>
+<text class="value" x="352.0" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="352.0" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="352.0" y="465" text-anchor="middle" font-size="11">45 req · 0 ✗</text>
+<defs><linearGradient id="g87" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="353.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g87)"/>
+<text class="value" x="354.7" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="354.7" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="354.7" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g88" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="356.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g88)"/>
+<text class="value" x="357.5" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="357.5" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="357.5" y="465" text-anchor="middle" font-size="11">82 req · 0 ✗</text>
+<defs><linearGradient id="g89" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="359.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g89)"/>
+<text class="value" x="360.3" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="360.3" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="360.3" y="465" text-anchor="middle" font-size="11">72 req · 0 ✗</text>
+<defs><linearGradient id="g90" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="362.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g90)"/>
+<text class="value" x="363.1" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="363.1" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="363.1" y="465" text-anchor="middle" font-size="11">73 req · 0 ✗</text>
+<defs><linearGradient id="g91" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="364.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g91)"/>
+<text class="value" x="365.9" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="365.9" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="365.9" y="465" text-anchor="middle" font-size="11">109 req · 0 ✗</text>
+<defs><linearGradient id="g92" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="367.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g92)"/>
+<text class="value" x="368.7" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="368.7" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="368.7" y="465" text-anchor="middle" font-size="11">92 req · 0 ✗</text>
+<defs><linearGradient id="g93" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="370.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g93)"/>
+<text class="value" x="371.5" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="371.5" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="371.5" y="465" text-anchor="middle" font-size="11">86 req · 0 ✗</text>
+<defs><linearGradient id="g94" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="373.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g94)"/>
+<text class="value" x="374.3" y="414.0" text-anchor="middle" fill="#2563eb">0.0</text>
+<text class="axis" x="374.3" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="374.3" y="465" text-anchor="middle" font-size="11">15 req · 0 ✗</text>
+<defs><linearGradient id="g95" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="376.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g95)"/>
+<text class="value" x="377.1" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="377.1" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="377.1" y="465" text-anchor="middle" font-size="11">29 req · 0 ✗</text>
+<defs><linearGradient id="g96" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="378.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g96)"/>
+<text class="value" x="379.9" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="379.9" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="379.9" y="465" text-anchor="middle" font-size="11">57 req · 0 ✗</text>
+<defs><linearGradient id="g97" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="381.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g97)"/>
+<text class="value" x="382.7" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="382.7" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="382.7" y="465" text-anchor="middle" font-size="11">47 req · 0 ✗</text>
+<defs><linearGradient id="g98" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="384.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g98)"/>
+<text class="value" x="385.5" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="385.5" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="385.5" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g99" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="387.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g99)"/>
+<text class="value" x="388.3" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="388.3" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="388.3" y="465" text-anchor="middle" font-size="11">50 req · 0 ✗</text>
+<defs><linearGradient id="g100" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="390.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g100)"/>
+<text class="value" x="391.0" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="391.0" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="391.0" y="465" text-anchor="middle" font-size="11">42 req · 0 ✗</text>
+<defs><linearGradient id="g101" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="392.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g101)"/>
+<text class="value" x="393.8" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="393.8" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="393.8" y="465" text-anchor="middle" font-size="11">51 req · 0 ✗</text>
+<defs><linearGradient id="g102" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="395.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g102)"/>
+<text class="value" x="396.6" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="396.6" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="396.6" y="465" text-anchor="middle" font-size="11">56 req · 0 ✗</text>
+<defs><linearGradient id="g103" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="398.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g103)"/>
+<text class="value" x="399.4" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="399.4" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="399.4" y="465" text-anchor="middle" font-size="11">79 req · 0 ✗</text>
+<defs><linearGradient id="g104" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="401.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g104)"/>
+<text class="value" x="402.2" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="402.2" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="402.2" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g105" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="404.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g105)"/>
+<text class="value" x="405.0" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="405.0" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="405.0" y="465" text-anchor="middle" font-size="11">90 req · 0 ✗</text>
+<defs><linearGradient id="g106" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="406.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g106)"/>
+<text class="value" x="407.8" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="407.8" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="407.8" y="465" text-anchor="middle" font-size="11">68 req · 0 ✗</text>
+<defs><linearGradient id="g107" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="409.6" y="405.0" width="2" height="20.0" rx="4" fill="url(#g107)"/>
+<text class="value" x="410.6" y="397.0" text-anchor="middle" fill="#16a34a">2.0</text>
+<text class="axis" x="410.6" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="410.6" y="465" text-anchor="middle" font-size="11">44 req · 2 ✗</text>
+<defs><linearGradient id="g108" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="412.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g108)"/>
+<text class="value" x="413.4" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="413.4" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="413.4" y="465" text-anchor="middle" font-size="11">20 req · 0 ✗</text>
+<defs><linearGradient id="g109" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="415.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g109)"/>
+<text class="value" x="416.2" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="416.2" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="416.2" y="465" text-anchor="middle" font-size="11">8 req · 0 ✗</text>
+<defs><linearGradient id="g110" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="418.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g110)"/>
+<text class="value" x="419.0" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="419.0" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="419.0" y="465" text-anchor="middle" font-size="11">21 req · 0 ✗</text>
+<defs><linearGradient id="g111" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="420.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g111)"/>
+<text class="value" x="421.8" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="421.8" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="421.8" y="465" text-anchor="middle" font-size="11">28 req · 0 ✗</text>
+<defs><linearGradient id="g112" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="423.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g112)"/>
+<text class="value" x="424.6" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="424.6" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="424.6" y="465" text-anchor="middle" font-size="11">54 req · 0 ✗</text>
+<defs><linearGradient id="g113" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="426.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g113)"/>
+<text class="value" x="427.4" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="427.4" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="427.4" y="465" text-anchor="middle" font-size="11">73 req · 0 ✗</text>
+<defs><linearGradient id="g114" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="429.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g114)"/>
+<text class="value" x="430.1" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="430.1" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="430.1" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g115" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="431.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g115)"/>
+<text class="value" x="432.9" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="432.9" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="432.9" y="465" text-anchor="middle" font-size="11">77 req · 0 ✗</text>
+<defs><linearGradient id="g116" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="434.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g116)"/>
+<text class="value" x="435.7" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="435.7" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="435.7" y="465" text-anchor="middle" font-size="11">51 req · 0 ✗</text>
+<defs><linearGradient id="g117" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="437.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g117)"/>
+<text class="value" x="438.5" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="438.5" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="438.5" y="465" text-anchor="middle" font-size="11">69 req · 0 ✗</text>
+<defs><linearGradient id="g118" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="440.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g118)"/>
+<text class="value" x="441.3" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="441.3" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="441.3" y="465" text-anchor="middle" font-size="11">54 req · 0 ✗</text>
+<defs><linearGradient id="g119" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="443.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g119)"/>
+<text class="value" x="444.1" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="444.1" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="444.1" y="465" text-anchor="middle" font-size="11">82 req · 0 ✗</text>
+<defs><linearGradient id="g120" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="445.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g120)"/>
+<text class="value" x="446.9" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="446.9" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="446.9" y="465" text-anchor="middle" font-size="11">92 req · 0 ✗</text>
+<defs><linearGradient id="g121" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="448.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g121)"/>
+<text class="value" x="449.7" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="449.7" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="449.7" y="465" text-anchor="middle" font-size="11">83 req · 0 ✗</text>
+<defs><linearGradient id="g122" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="451.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g122)"/>
+<text class="value" x="452.5" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="452.5" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="452.5" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g123" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="454.3" y="415.0" width="2" height="10.0" rx="4" fill="url(#g123)"/>
+<text class="value" x="455.3" y="407.0" text-anchor="middle" fill="#16a34a">1.0</text>
+<text class="axis" x="455.3" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="455.3" y="465" text-anchor="middle" font-size="11">38 req · 1 ✗</text>
+<defs><linearGradient id="g124" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="457.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g124)"/>
+<text class="value" x="458.1" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="458.1" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="458.1" y="465" text-anchor="middle" font-size="11">2 req · 0 ✗</text>
+<defs><linearGradient id="g125" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="459.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g125)"/>
+<text class="value" x="460.9" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="460.9" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="460.9" y="465" text-anchor="middle" font-size="11">3 req · 0 ✗</text>
+<defs><linearGradient id="g126" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="462.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g126)"/>
+<text class="value" x="463.7" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="463.7" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="463.7" y="465" text-anchor="middle" font-size="11">21 req · 0 ✗</text>
+<defs><linearGradient id="g127" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="465.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g127)"/>
+<text class="value" x="466.4" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="466.4" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="466.4" y="465" text-anchor="middle" font-size="11">38 req · 0 ✗</text>
+<defs><linearGradient id="g128" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="468.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g128)"/>
+<text class="value" x="469.2" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="469.2" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="469.2" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g129" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="471.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g129)"/>
+<text class="value" x="472.0" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="472.0" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="472.0" y="465" text-anchor="middle" font-size="11">78 req · 0 ✗</text>
+<defs><linearGradient id="g130" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="473.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g130)"/>
+<text class="value" x="474.8" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="474.8" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="474.8" y="465" text-anchor="middle" font-size="11">85 req · 0 ✗</text>
+<defs><linearGradient id="g131" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="476.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g131)"/>
+<text class="value" x="477.6" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="477.6" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="477.6" y="465" text-anchor="middle" font-size="11">82 req · 0 ✗</text>
+<defs><linearGradient id="g132" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="479.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g132)"/>
+<text class="value" x="480.4" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="480.4" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="480.4" y="465" text-anchor="middle" font-size="11">89 req · 0 ✗</text>
+<defs><linearGradient id="g133" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="482.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g133)"/>
+<text class="value" x="483.2" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="483.2" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="483.2" y="465" text-anchor="middle" font-size="11">103 req · 0 ✗</text>
+<defs><linearGradient id="g134" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="485.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g134)"/>
+<text class="value" x="486.0" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="486.0" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="486.0" y="465" text-anchor="middle" font-size="11">80 req · 0 ✗</text>
+<defs><linearGradient id="g135" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="487.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g135)"/>
+<text class="value" x="488.8" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="488.8" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="488.8" y="465" text-anchor="middle" font-size="11">91 req · 0 ✗</text>
+<defs><linearGradient id="g136" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="490.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g136)"/>
+<text class="value" x="491.6" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="491.6" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="491.6" y="465" text-anchor="middle" font-size="11">73 req · 0 ✗</text>
+<defs><linearGradient id="g137" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="493.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g137)"/>
+<text class="value" x="494.4" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="494.4" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="494.4" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g138" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="496.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g138)"/>
+<text class="value" x="497.2" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="497.2" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="497.2" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g139" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="499.0" y="415.0" width="2" height="10.0" rx="4" fill="url(#g139)"/>
+<text class="value" x="500.0" y="407.0" text-anchor="middle" fill="#16a34a">1.0</text>
+<text class="axis" x="500.0" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="500.0" y="465" text-anchor="middle" font-size="11">40 req · 1 ✗</text>
+<defs><linearGradient id="g140" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="501.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g140)"/>
+<text class="value" x="502.8" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="502.8" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="502.8" y="465" text-anchor="middle" font-size="11">16 req · 0 ✗</text>
+<defs><linearGradient id="g141" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="504.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g141)"/>
+<text class="value" x="505.5" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="505.5" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="505.5" y="465" text-anchor="middle" font-size="11">3 req · 0 ✗</text>
+<defs><linearGradient id="g142" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="507.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g142)"/>
+<text class="value" x="508.3" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="508.3" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="508.3" y="465" text-anchor="middle" font-size="11">2 req · 0 ✗</text>
+<defs><linearGradient id="g143" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="510.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g143)"/>
+<text class="value" x="511.1" y="414.0" text-anchor="middle" fill="#16a34a">0.0</text>
+<text class="axis" x="511.1" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="511.1" y="465" text-anchor="middle" font-size="11">21 req · 0 ✗</text>
+<defs><linearGradient id="g144" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="512.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g144)"/>
+<text class="value" x="513.9" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="513.9" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="513.9" y="465" text-anchor="middle" font-size="11">28 req · 0 ✗</text>
+<defs><linearGradient id="g145" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="515.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g145)"/>
+<text class="value" x="516.7" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="516.7" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="516.7" y="465" text-anchor="middle" font-size="11">50 req · 0 ✗</text>
+<defs><linearGradient id="g146" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="518.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g146)"/>
+<text class="value" x="519.5" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="519.5" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="519.5" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g147" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="521.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g147)"/>
+<text class="value" x="522.3" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="522.3" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="522.3" y="465" text-anchor="middle" font-size="11">79 req · 0 ✗</text>
+<defs><linearGradient id="g148" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="524.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g148)"/>
+<text class="value" x="525.1" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="525.1" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="525.1" y="465" text-anchor="middle" font-size="11">72 req · 0 ✗</text>
+<defs><linearGradient id="g149" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="526.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g149)"/>
+<text class="value" x="527.9" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="527.9" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="527.9" y="465" text-anchor="middle" font-size="11">89 req · 0 ✗</text>
+<defs><linearGradient id="g150" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="529.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g150)"/>
+<text class="value" x="530.7" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="530.7" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="530.7" y="465" text-anchor="middle" font-size="11">95 req · 0 ✗</text>
+<defs><linearGradient id="g151" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="532.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g151)"/>
+<text class="value" x="533.5" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="533.5" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="533.5" y="465" text-anchor="middle" font-size="11">56 req · 0 ✗</text>
+<defs><linearGradient id="g152" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="535.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g152)"/>
+<text class="value" x="536.3" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="536.3" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="536.3" y="465" text-anchor="middle" font-size="11">53 req · 0 ✗</text>
+<defs><linearGradient id="g153" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="538.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g153)"/>
+<text class="value" x="539.1" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="539.1" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="539.1" y="465" text-anchor="middle" font-size="11">82 req · 0 ✗</text>
+<defs><linearGradient id="g154" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="540.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g154)"/>
+<text class="value" x="541.8" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="541.8" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="541.8" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g155" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="543.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g155)"/>
+<text class="value" x="544.6" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="544.6" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="544.6" y="465" text-anchor="middle" font-size="11">27 req · 0 ✗</text>
+<defs><linearGradient id="g156" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="546.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g156)"/>
+<text class="value" x="547.4" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="547.4" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="547.4" y="465" text-anchor="middle" font-size="11">27 req · 0 ✗</text>
+<defs><linearGradient id="g157" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="549.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g157)"/>
+<text class="value" x="550.2" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="550.2" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="550.2" y="465" text-anchor="middle" font-size="11">23 req · 0 ✗</text>
+<defs><linearGradient id="g158" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="552.0" y="365.1" width="2" height="59.9" rx="4" fill="url(#g158)"/>
+<text class="value" x="553.0" y="357.1" text-anchor="middle" fill="#059669">6.0</text>
+<text class="axis" x="553.0" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="553.0" y="465" text-anchor="middle" font-size="11">6 req · 6 ✗</text>
+<defs><linearGradient id="g159" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="554.8" y="315.2" width="2" height="109.8" rx="4" fill="url(#g159)"/>
+<text class="value" x="555.8" y="307.2" text-anchor="middle" fill="#059669">11.0</text>
+<text class="axis" x="555.8" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="555.8" y="465" text-anchor="middle" font-size="11">11 req · 11 ✗</text>
+<defs><linearGradient id="g160" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="557.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g160)"/>
+<text class="value" x="558.6" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="558.6" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="558.6" y="465" text-anchor="middle" font-size="11">34 req · 0 ✗</text>
+<defs><linearGradient id="g161" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="560.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g161)"/>
+<text class="value" x="561.4" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="561.4" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="561.4" y="465" text-anchor="middle" font-size="11">40 req · 0 ✗</text>
+<defs><linearGradient id="g162" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="563.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g162)"/>
+<text class="value" x="564.2" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="564.2" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="564.2" y="465" text-anchor="middle" font-size="11">46 req · 0 ✗</text>
+<defs><linearGradient id="g163" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="566.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g163)"/>
+<text class="value" x="567.0" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="567.0" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="567.0" y="465" text-anchor="middle" font-size="11">84 req · 0 ✗</text>
+<defs><linearGradient id="g164" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="568.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g164)"/>
+<text class="value" x="569.8" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="569.8" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="569.8" y="465" text-anchor="middle" font-size="11">70 req · 0 ✗</text>
+<defs><linearGradient id="g165" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="571.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g165)"/>
+<text class="value" x="572.6" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="572.6" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="572.6" y="465" text-anchor="middle" font-size="11">77 req · 0 ✗</text>
+<defs><linearGradient id="g166" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="574.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g166)"/>
+<text class="value" x="575.4" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="575.4" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="575.4" y="465" text-anchor="middle" font-size="11">90 req · 0 ✗</text>
+<defs><linearGradient id="g167" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="577.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g167)"/>
+<text class="value" x="578.2" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="578.2" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="578.2" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g168" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="579.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g168)"/>
+<text class="value" x="580.9" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="580.9" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="580.9" y="465" text-anchor="middle" font-size="11">69 req · 0 ✗</text>
+<defs><linearGradient id="g169" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="582.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g169)"/>
+<text class="value" x="583.7" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="583.7" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="583.7" y="465" text-anchor="middle" font-size="11">81 req · 0 ✗</text>
+<defs><linearGradient id="g170" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="585.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g170)"/>
+<text class="value" x="586.5" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="586.5" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="586.5" y="465" text-anchor="middle" font-size="11">57 req · 0 ✗</text>
+<defs><linearGradient id="g171" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="588.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g171)"/>
+<text class="value" x="589.3" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="589.3" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="589.3" y="465" text-anchor="middle" font-size="11">43 req · 0 ✗</text>
+<defs><linearGradient id="g172" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="591.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g172)"/>
+<text class="value" x="592.1" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="592.1" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="592.1" y="465" text-anchor="middle" font-size="11">31 req · 0 ✗</text>
+<defs><linearGradient id="g173" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="593.9" y="415.0" width="2" height="10.0" rx="4" fill="url(#g173)"/>
+<text class="value" x="594.9" y="407.0" text-anchor="middle" fill="#059669">1.0</text>
+<text class="axis" x="594.9" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="594.9" y="465" text-anchor="middle" font-size="11">1 req · 1 ✗</text>
+<defs><linearGradient id="g174" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="596.7" y="315.2" width="2" height="109.8" rx="4" fill="url(#g174)"/>
+<text class="value" x="597.7" y="307.2" text-anchor="middle" fill="#059669">11.0</text>
+<text class="axis" x="597.7" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="597.7" y="465" text-anchor="middle" font-size="11">11 req · 11 ✗</text>
+<defs><linearGradient id="g175" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="599.5" y="285.2" width="2" height="139.8" rx="4" fill="url(#g175)"/>
+<text class="value" x="600.5" y="277.2" text-anchor="middle" fill="#059669">14.0</text>
+<text class="axis" x="600.5" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="600.5" y="465" text-anchor="middle" font-size="11">14 req · 14 ✗</text>
+<defs><linearGradient id="g176" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="602.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g176)"/>
+<text class="value" x="603.3" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="603.3" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="603.3" y="465" text-anchor="middle" font-size="11">29 req · 0 ✗</text>
+<defs><linearGradient id="g177" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="605.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g177)"/>
+<text class="value" x="606.1" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="606.1" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="606.1" y="465" text-anchor="middle" font-size="11">56 req · 0 ✗</text>
+<defs><linearGradient id="g178" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="607.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g178)"/>
+<text class="value" x="608.9" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="608.9" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="608.9" y="465" text-anchor="middle" font-size="11">77 req · 0 ✗</text>
+<defs><linearGradient id="g179" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="610.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g179)"/>
+<text class="value" x="611.7" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="611.7" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="611.7" y="465" text-anchor="middle" font-size="11">86 req · 0 ✗</text>
+<defs><linearGradient id="g180" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="613.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g180)"/>
+<text class="value" x="614.5" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="614.5" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="614.5" y="465" text-anchor="middle" font-size="11">91 req · 0 ✗</text>
+<defs><linearGradient id="g181" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="616.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g181)"/>
+<text class="value" x="617.2" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="617.2" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="617.2" y="465" text-anchor="middle" font-size="11">79 req · 0 ✗</text>
+<defs><linearGradient id="g182" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="619.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g182)"/>
+<text class="value" x="620.0" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="620.0" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="620.0" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g183" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="621.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g183)"/>
+<text class="value" x="622.8" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="622.8" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="622.8" y="465" text-anchor="middle" font-size="11">70 req · 0 ✗</text>
+<defs><linearGradient id="g184" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="624.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g184)"/>
+<text class="value" x="625.6" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="625.6" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="625.6" y="465" text-anchor="middle" font-size="11">81 req · 0 ✗</text>
+<defs><linearGradient id="g185" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="627.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g185)"/>
+<text class="value" x="628.4" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="628.4" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="628.4" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g186" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="630.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g186)"/>
+<text class="value" x="631.2" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="631.2" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="631.2" y="465" text-anchor="middle" font-size="11">100 req · 0 ✗</text>
+<defs><linearGradient id="g187" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="633.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g187)"/>
+<text class="value" x="634.0" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="634.0" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="634.0" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g188" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="635.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g188)"/>
+<text class="value" x="636.8" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="636.8" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="636.8" y="465" text-anchor="middle" font-size="11">28 req · 0 ✗</text>
+<defs><linearGradient id="g189" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="638.6" y="395.0" width="2" height="30.0" rx="4" fill="url(#g189)"/>
+<text class="value" x="639.6" y="387.0" text-anchor="middle" fill="#059669">3.0</text>
+<text class="axis" x="639.6" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="639.6" y="465" text-anchor="middle" font-size="11">3 req · 3 ✗</text>
+<defs><linearGradient id="g190" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="641.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g190)"/>
+<text class="value" x="642.4" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="642.4" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="642.4" y="465" text-anchor="middle" font-size="11">34 req · 0 ✗</text>
+<defs><linearGradient id="g191" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="644.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g191)"/>
+<text class="value" x="645.2" y="414.0" text-anchor="middle" fill="#059669">0.0</text>
+<text class="axis" x="645.2" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="645.2" y="465" text-anchor="middle" font-size="11">6 req · 0 ✗</text>
+<defs><linearGradient id="g192" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="647.0" y="385.1" width="2" height="39.9" rx="4" fill="url(#g192)"/>
+<text class="value" x="648.0" y="377.1" text-anchor="middle" fill="#059669">4.0</text>
+<text class="axis" x="648.0" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="648.0" y="465" text-anchor="middle" font-size="11">4 req · 4 ✗</text>
+<defs><linearGradient id="g193" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="649.8" y="245.3" width="2" height="179.7" rx="4" fill="url(#g193)"/>
+<text class="value" x="650.8" y="237.3" text-anchor="middle" fill="#059669">18.0</text>
+<text class="axis" x="650.8" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="650.8" y="465" text-anchor="middle" font-size="11">18 req · 18 ✗</text>
+<defs><linearGradient id="g194" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="652.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g194)"/>
+<text class="value" x="653.6" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="653.6" y="447" text-anchor="middle">rolling-update:0s</text>
+<text class="axis" x="653.6" y="465" text-anchor="middle" font-size="11">26 req · 0 ✗</text>
+<defs><linearGradient id="g195" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="655.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g195)"/>
+<text class="value" x="656.3" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="656.3" y="447" text-anchor="middle">rolling-update:5s</text>
+<text class="axis" x="656.3" y="465" text-anchor="middle" font-size="11">43 req · 0 ✗</text>
+<defs><linearGradient id="g196" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="658.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g196)"/>
+<text class="value" x="659.1" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="659.1" y="447" text-anchor="middle">rolling-update:10s</text>
+<text class="axis" x="659.1" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g197" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="660.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g197)"/>
+<text class="value" x="661.9" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="661.9" y="447" text-anchor="middle">rolling-update:15s</text>
+<text class="axis" x="661.9" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g198" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="663.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g198)"/>
+<text class="value" x="664.7" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="664.7" y="447" text-anchor="middle">rolling-update:20s</text>
+<text class="axis" x="664.7" y="465" text-anchor="middle" font-size="11">75 req · 0 ✗</text>
+<defs><linearGradient id="g199" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="666.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g199)"/>
+<text class="value" x="667.5" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="667.5" y="447" text-anchor="middle">rolling-update:25s</text>
+<text class="axis" x="667.5" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g200" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="669.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g200)"/>
+<text class="value" x="670.3" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="670.3" y="447" text-anchor="middle">rolling-update:30s</text>
+<text class="axis" x="670.3" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g201" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="672.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g201)"/>
+<text class="value" x="673.1" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="673.1" y="447" text-anchor="middle">rolling-update:35s</text>
+<text class="axis" x="673.1" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g202" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="674.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g202)"/>
+<text class="value" x="675.9" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="675.9" y="447" text-anchor="middle">rolling-update:40s</text>
+<text class="axis" x="675.9" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g203" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="677.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g203)"/>
+<text class="value" x="678.7" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="678.7" y="447" text-anchor="middle">rolling-update:45s</text>
+<text class="axis" x="678.7" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g204" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="680.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g204)"/>
+<text class="value" x="681.5" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="681.5" y="447" text-anchor="middle">rolling-update:50s</text>
+<text class="axis" x="681.5" y="465" text-anchor="middle" font-size="11">74 req · 0 ✗</text>
+<defs><linearGradient id="g205" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="683.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g205)"/>
+<text class="value" x="684.3" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="684.3" y="447" text-anchor="middle">rolling-update:55s</text>
+<text class="axis" x="684.3" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g206" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="686.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g206)"/>
+<text class="value" x="687.1" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="687.1" y="447" text-anchor="middle">rolling-update:60s</text>
+<text class="axis" x="687.1" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g207" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="688.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g207)"/>
+<text class="value" x="689.9" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="689.9" y="447" text-anchor="middle">rolling-update:65s</text>
+<text class="axis" x="689.9" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g208" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="691.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g208)"/>
+<text class="value" x="692.6" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="692.6" y="447" text-anchor="middle">rolling-update:70s</text>
+<text class="axis" x="692.6" y="465" text-anchor="middle" font-size="11">56 req · 0 ✗</text>
+<defs><linearGradient id="g209" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="694.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g209)"/>
+<text class="value" x="695.4" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="695.4" y="447" text-anchor="middle">rolling-update:75s</text>
+<text class="axis" x="695.4" y="465" text-anchor="middle" font-size="11">25 req · 0 ✗</text>
+<defs><linearGradient id="g210" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="697.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g210)"/>
+<text class="value" x="698.2" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="698.2" y="447" text-anchor="middle">rolling-update:0s</text>
+<text class="axis" x="698.2" y="465" text-anchor="middle" font-size="11">22 req · 0 ✗</text>
+<defs><linearGradient id="g211" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="700.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g211)"/>
+<text class="value" x="701.0" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="701.0" y="447" text-anchor="middle">rolling-update:5s</text>
+<text class="axis" x="701.0" y="465" text-anchor="middle" font-size="11">38 req · 0 ✗</text>
+<defs><linearGradient id="g212" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="702.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g212)"/>
+<text class="value" x="703.8" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="703.8" y="447" text-anchor="middle">rolling-update:10s</text>
+<text class="axis" x="703.8" y="465" text-anchor="middle" font-size="11">57 req · 0 ✗</text>
+<defs><linearGradient id="g213" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="705.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g213)"/>
+<text class="value" x="706.6" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="706.6" y="447" text-anchor="middle">rolling-update:15s</text>
+<text class="axis" x="706.6" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g214" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="708.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g214)"/>
+<text class="value" x="709.4" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="709.4" y="447" text-anchor="middle">rolling-update:20s</text>
+<text class="axis" x="709.4" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g215" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="711.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g215)"/>
+<text class="value" x="712.2" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="712.2" y="447" text-anchor="middle">rolling-update:25s</text>
+<text class="axis" x="712.2" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g216" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="714.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g216)"/>
+<text class="value" x="715.0" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="715.0" y="447" text-anchor="middle">rolling-update:30s</text>
+<text class="axis" x="715.0" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g217" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="716.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g217)"/>
+<text class="value" x="717.8" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="717.8" y="447" text-anchor="middle">rolling-update:35s</text>
+<text class="axis" x="717.8" y="465" text-anchor="middle" font-size="11">89 req · 0 ✗</text>
+<defs><linearGradient id="g218" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="719.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g218)"/>
+<text class="value" x="720.6" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="720.6" y="447" text-anchor="middle">rolling-update:40s</text>
+<text class="axis" x="720.6" y="465" text-anchor="middle" font-size="11">72 req · 0 ✗</text>
+<defs><linearGradient id="g219" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="722.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g219)"/>
+<text class="value" x="723.4" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="723.4" y="447" text-anchor="middle">rolling-update:45s</text>
+<text class="axis" x="723.4" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g220" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="725.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g220)"/>
+<text class="value" x="726.2" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="726.2" y="447" text-anchor="middle">rolling-update:50s</text>
+<text class="axis" x="726.2" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g221" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="728.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g221)"/>
+<text class="value" x="729.0" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="729.0" y="447" text-anchor="middle">rolling-update:55s</text>
+<text class="axis" x="729.0" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g222" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="730.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g222)"/>
+<text class="value" x="731.7" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="731.7" y="447" text-anchor="middle">rolling-update:60s</text>
+<text class="axis" x="731.7" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g223" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="733.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g223)"/>
+<text class="value" x="734.5" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="734.5" y="447" text-anchor="middle">rolling-update:65s</text>
+<text class="axis" x="734.5" y="465" text-anchor="middle" font-size="11">57 req · 0 ✗</text>
+<defs><linearGradient id="g224" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="736.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g224)"/>
+<text class="value" x="737.3" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="737.3" y="447" text-anchor="middle">rolling-update:70s</text>
+<text class="axis" x="737.3" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g225" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="739.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g225)"/>
+<text class="value" x="740.1" y="414.0" text-anchor="middle" fill="#7c3aed">0.0</text>
+<text class="axis" x="740.1" y="447" text-anchor="middle">rolling-update:75s</text>
+<text class="axis" x="740.1" y="465" text-anchor="middle" font-size="11">27 req · 0 ✗</text>
+<defs><linearGradient id="g226" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="741.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g226)"/>
+<text class="value" x="742.9" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="742.9" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="742.9" y="465" text-anchor="middle" font-size="11">30 req · 0 ✗</text>
+<defs><linearGradient id="g227" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="744.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g227)"/>
+<text class="value" x="745.7" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="745.7" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="745.7" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g228" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="747.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g228)"/>
+<text class="value" x="748.5" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="748.5" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="748.5" y="465" text-anchor="middle" font-size="11">85 req · 0 ✗</text>
+<defs><linearGradient id="g229" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="750.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g229)"/>
+<text class="value" x="751.3" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="751.3" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="751.3" y="465" text-anchor="middle" font-size="11">89 req · 0 ✗</text>
+<defs><linearGradient id="g230" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="753.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g230)"/>
+<text class="value" x="754.1" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="754.1" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="754.1" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g231" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="755.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g231)"/>
+<text class="value" x="756.9" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="756.9" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="756.9" y="465" text-anchor="middle" font-size="11">81 req · 0 ✗</text>
+<defs><linearGradient id="g232" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="758.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g232)"/>
+<text class="value" x="759.7" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="759.7" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="759.7" y="465" text-anchor="middle" font-size="11">76 req · 0 ✗</text>
+<defs><linearGradient id="g233" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="761.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g233)"/>
+<text class="value" x="762.5" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="762.5" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="762.5" y="465" text-anchor="middle" font-size="11">90 req · 0 ✗</text>
+<defs><linearGradient id="g234" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="764.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g234)"/>
+<text class="value" x="765.3" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="765.3" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="765.3" y="465" text-anchor="middle" font-size="11">83 req · 0 ✗</text>
+<defs><linearGradient id="g235" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="767.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g235)"/>
+<text class="value" x="768.0" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="768.0" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="768.0" y="465" text-anchor="middle" font-size="11">92 req · 0 ✗</text>
+<defs><linearGradient id="g236" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="769.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g236)"/>
+<text class="value" x="770.8" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="770.8" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="770.8" y="465" text-anchor="middle" font-size="11">82 req · 0 ✗</text>
+<defs><linearGradient id="g237" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="772.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g237)"/>
+<text class="value" x="773.6" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="773.6" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="773.6" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g238" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="775.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g238)"/>
+<text class="value" x="776.4" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="776.4" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="776.4" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g239" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="778.2" y="245.3" width="2" height="179.7" rx="4" fill="url(#g239)"/>
+<text class="value" x="779.2" y="237.3" text-anchor="middle" fill="#ea580c">18.0</text>
+<text class="axis" x="779.2" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="779.2" y="465" text-anchor="middle" font-size="11">72 req · 18 ✗</text>
+<defs><linearGradient id="g240" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="781.0" y="365.1" width="2" height="59.9" rx="4" fill="url(#g240)"/>
+<text class="value" x="782.0" y="357.1" text-anchor="middle" fill="#ea580c">6.0</text>
+<text class="axis" x="782.0" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="782.0" y="465" text-anchor="middle" font-size="11">73 req · 6 ✗</text>
+<defs><linearGradient id="g241" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="783.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g241)"/>
+<text class="value" x="784.8" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="784.8" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="784.8" y="465" text-anchor="middle" font-size="11">15 req · 0 ✗</text>
+<defs><linearGradient id="g242" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="786.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g242)"/>
+<text class="value" x="787.6" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="787.6" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="787.6" y="465" text-anchor="middle" font-size="11">29 req · 0 ✗</text>
+<defs><linearGradient id="g243" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="789.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g243)"/>
+<text class="value" x="790.4" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="790.4" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="790.4" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g244" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="792.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g244)"/>
+<text class="value" x="793.2" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="793.2" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="793.2" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g245" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="795.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g245)"/>
+<text class="value" x="796.0" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="796.0" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="796.0" y="465" text-anchor="middle" font-size="11">98 req · 0 ✗</text>
+<defs><linearGradient id="g246" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="797.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g246)"/>
+<text class="value" x="798.8" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="798.8" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="798.8" y="465" text-anchor="middle" font-size="11">58 req · 0 ✗</text>
+<defs><linearGradient id="g247" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="800.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g247)"/>
+<text class="value" x="801.6" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="801.6" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="801.6" y="465" text-anchor="middle" font-size="11">28 req · 0 ✗</text>
+<defs><linearGradient id="g248" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="803.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g248)"/>
+<text class="value" x="804.3" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="804.3" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="804.3" y="465" text-anchor="middle" font-size="11">52 req · 0 ✗</text>
+<defs><linearGradient id="g249" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="806.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g249)"/>
+<text class="value" x="807.1" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="807.1" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="807.1" y="465" text-anchor="middle" font-size="11">84 req · 0 ✗</text>
+<defs><linearGradient id="g250" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="808.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g250)"/>
+<text class="value" x="809.9" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="809.9" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="809.9" y="465" text-anchor="middle" font-size="11">66 req · 0 ✗</text>
+<defs><linearGradient id="g251" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="811.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g251)"/>
+<text class="value" x="812.7" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="812.7" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="812.7" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g252" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="814.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g252)"/>
+<text class="value" x="815.5" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="815.5" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="815.5" y="465" text-anchor="middle" font-size="11">100 req · 0 ✗</text>
+<defs><linearGradient id="g253" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="817.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g253)"/>
+<text class="value" x="818.3" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="818.3" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="818.3" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g254" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="820.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g254)"/>
+<text class="value" x="821.1" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="821.1" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="821.1" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g255" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="822.9" y="195.4" width="2" height="229.6" rx="4" fill="url(#g255)"/>
+<text class="value" x="823.9" y="187.4" text-anchor="middle" fill="#ea580c">23.0</text>
+<text class="axis" x="823.9" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="823.9" y="465" text-anchor="middle" font-size="11">51 req · 23 ✗</text>
+<defs><linearGradient id="g256" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="825.7" y="345.1" width="2" height="79.9" rx="4" fill="url(#g256)"/>
+<text class="value" x="826.7" y="337.1" text-anchor="middle" fill="#ea580c">8.0</text>
+<text class="axis" x="826.7" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="826.7" y="465" text-anchor="middle" font-size="11">69 req · 8 ✗</text>
+<defs><linearGradient id="g257" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="828.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g257)"/>
+<text class="value" x="829.5" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="829.5" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="829.5" y="465" text-anchor="middle" font-size="11">22 req · 0 ✗</text>
+<defs><linearGradient id="g258" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="831.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g258)"/>
+<text class="value" x="832.3" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="832.3" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="832.3" y="465" text-anchor="middle" font-size="11">30 req · 0 ✗</text>
+<defs><linearGradient id="g259" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="834.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g259)"/>
+<text class="value" x="835.1" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="835.1" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="835.1" y="465" text-anchor="middle" font-size="11">53 req · 0 ✗</text>
+<defs><linearGradient id="g260" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="836.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g260)"/>
+<text class="value" x="837.9" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="837.9" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="837.9" y="465" text-anchor="middle" font-size="11">70 req · 0 ✗</text>
+<defs><linearGradient id="g261" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="839.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g261)"/>
+<text class="value" x="840.7" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="840.7" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="840.7" y="465" text-anchor="middle" font-size="11">83 req · 0 ✗</text>
+<defs><linearGradient id="g262" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="842.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g262)"/>
+<text class="value" x="843.4" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="843.4" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="843.4" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g263" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="845.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g263)"/>
+<text class="value" x="846.2" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="846.2" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="846.2" y="465" text-anchor="middle" font-size="11">78 req · 0 ✗</text>
+<defs><linearGradient id="g264" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="848.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g264)"/>
+<text class="value" x="849.0" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="849.0" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="849.0" y="465" text-anchor="middle" font-size="11">103 req · 0 ✗</text>
+<defs><linearGradient id="g265" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="850.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g265)"/>
+<text class="value" x="851.8" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="851.8" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="851.8" y="465" text-anchor="middle" font-size="11">78 req · 0 ✗</text>
+<defs><linearGradient id="g266" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="853.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g266)"/>
+<text class="value" x="854.6" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="854.6" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="854.6" y="465" text-anchor="middle" font-size="11">56 req · 0 ✗</text>
+<defs><linearGradient id="g267" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="856.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g267)"/>
+<text class="value" x="857.4" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="857.4" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="857.4" y="465" text-anchor="middle" font-size="11">45 req · 0 ✗</text>
+<defs><linearGradient id="g268" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="859.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g268)"/>
+<text class="value" x="860.2" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="860.2" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="860.2" y="465" text-anchor="middle" font-size="11">41 req · 0 ✗</text>
+<defs><linearGradient id="g269" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="862.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g269)"/>
+<text class="value" x="863.0" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="863.0" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="863.0" y="465" text-anchor="middle" font-size="11">47 req · 0 ✗</text>
+<defs><linearGradient id="g270" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="864.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g270)"/>
+<text class="value" x="865.8" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="865.8" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="865.8" y="465" text-anchor="middle" font-size="11">73 req · 0 ✗</text>
+<defs><linearGradient id="g271" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="867.6" y="205.4" width="2" height="219.6" rx="4" fill="url(#g271)"/>
+<text class="value" x="868.6" y="197.4" text-anchor="middle" fill="#ea580c">22.0</text>
+<text class="axis" x="868.6" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="868.6" y="465" text-anchor="middle" font-size="11">66 req · 22 ✗</text>
+<defs><linearGradient id="g272" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="870.4" y="415.0" width="2" height="10.0" rx="4" fill="url(#g272)"/>
+<text class="value" x="871.4" y="407.0" text-anchor="middle" fill="#ea580c">1.0</text>
+<text class="axis" x="871.4" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="871.4" y="465" text-anchor="middle" font-size="11">50 req · 1 ✗</text>
+<defs><linearGradient id="g273" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="873.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g273)"/>
+<text class="value" x="874.2" y="414.0" text-anchor="middle" fill="#ea580c">0.0</text>
+<text class="axis" x="874.2" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="874.2" y="465" text-anchor="middle" font-size="11">16 req · 0 ✗</text>
+<defs><linearGradient id="g274" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="876.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g274)"/>
+<text class="value" x="877.0" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="877.0" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="877.0" y="465" text-anchor="middle" font-size="11">30 req · 0 ✗</text>
+<defs><linearGradient id="g275" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="878.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g275)"/>
+<text class="value" x="879.7" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="879.7" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="879.7" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g276" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="881.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g276)"/>
+<text class="value" x="882.5" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="882.5" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="882.5" y="465" text-anchor="middle" font-size="11">89 req · 0 ✗</text>
+<defs><linearGradient id="g277" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="884.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g277)"/>
+<text class="value" x="885.3" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="885.3" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="885.3" y="465" text-anchor="middle" font-size="11">77 req · 0 ✗</text>
+<defs><linearGradient id="g278" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="887.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g278)"/>
+<text class="value" x="888.1" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="888.1" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="888.1" y="465" text-anchor="middle" font-size="11">70 req · 0 ✗</text>
+<defs><linearGradient id="g279" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="889.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g279)"/>
+<text class="value" x="890.9" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="890.9" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="890.9" y="465" text-anchor="middle" font-size="11">51 req · 0 ✗</text>
+<defs><linearGradient id="g280" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="892.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g280)"/>
+<text class="value" x="893.7" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="893.7" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="893.7" y="465" text-anchor="middle" font-size="11">78 req · 0 ✗</text>
+<defs><linearGradient id="g281" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="895.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g281)"/>
+<text class="value" x="896.5" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="896.5" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="896.5" y="465" text-anchor="middle" font-size="11">87 req · 0 ✗</text>
+<defs><linearGradient id="g282" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="898.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g282)"/>
+<text class="value" x="899.3" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="899.3" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="899.3" y="465" text-anchor="middle" font-size="11">112 req · 0 ✗</text>
+<defs><linearGradient id="g283" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="901.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g283)"/>
+<text class="value" x="902.1" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="902.1" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="902.1" y="465" text-anchor="middle" font-size="11">93 req · 0 ✗</text>
+<defs><linearGradient id="g284" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="903.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g284)"/>
+<text class="value" x="904.9" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="904.9" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="904.9" y="465" text-anchor="middle" font-size="11">88 req · 0 ✗</text>
+<defs><linearGradient id="g285" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="906.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g285)"/>
+<text class="value" x="907.7" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="907.7" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="907.7" y="465" text-anchor="middle" font-size="11">62 req · 0 ✗</text>
+<defs><linearGradient id="g286" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="909.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g286)"/>
+<text class="value" x="910.5" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="910.5" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="910.5" y="465" text-anchor="middle" font-size="11">75 req · 0 ✗</text>
+<defs><linearGradient id="g287" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="912.3" y="155.4" width="2" height="269.6" rx="4" fill="url(#g287)"/>
+<text class="value" x="913.3" y="147.4" text-anchor="middle" fill="#f59e0b">27.0</text>
+<text class="axis" x="913.3" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="913.3" y="465" text-anchor="middle" font-size="11">52 req · 27 ✗</text>
+<defs><linearGradient id="g288" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="915.1" y="355.1" width="2" height="69.9" rx="4" fill="url(#g288)"/>
+<text class="value" x="916.1" y="347.1" text-anchor="middle" fill="#f59e0b">7.0</text>
+<text class="axis" x="916.1" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="916.1" y="465" text-anchor="middle" font-size="11">83 req · 7 ✗</text>
+<defs><linearGradient id="g289" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="917.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g289)"/>
+<text class="value" x="918.8" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="918.8" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="918.8" y="465" text-anchor="middle" font-size="11">17 req · 0 ✗</text>
+<defs><linearGradient id="g290" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="920.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g290)"/>
+<text class="value" x="921.6" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="921.6" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="921.6" y="465" text-anchor="middle" font-size="11">25 req · 0 ✗</text>
+<defs><linearGradient id="g291" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="923.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g291)"/>
+<text class="value" x="924.4" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="924.4" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="924.4" y="465" text-anchor="middle" font-size="11">51 req · 0 ✗</text>
+<defs><linearGradient id="g292" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="926.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g292)"/>
+<text class="value" x="927.2" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="927.2" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="927.2" y="465" text-anchor="middle" font-size="11">69 req · 0 ✗</text>
+<defs><linearGradient id="g293" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="929.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g293)"/>
+<text class="value" x="930.0" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="930.0" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="930.0" y="465" text-anchor="middle" font-size="11">76 req · 0 ✗</text>
+<defs><linearGradient id="g294" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="931.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g294)"/>
+<text class="value" x="932.8" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="932.8" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="932.8" y="465" text-anchor="middle" font-size="11">52 req · 0 ✗</text>
+<defs><linearGradient id="g295" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="934.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g295)"/>
+<text class="value" x="935.6" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="935.6" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="935.6" y="465" text-anchor="middle" font-size="11">91 req · 0 ✗</text>
+<defs><linearGradient id="g296" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="937.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g296)"/>
+<text class="value" x="938.4" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="938.4" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="938.4" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g297" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="940.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g297)"/>
+<text class="value" x="941.2" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="941.2" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="941.2" y="465" text-anchor="middle" font-size="11">66 req · 0 ✗</text>
+<defs><linearGradient id="g298" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="943.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g298)"/>
+<text class="value" x="944.0" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="944.0" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="944.0" y="465" text-anchor="middle" font-size="11">46 req · 0 ✗</text>
+<defs><linearGradient id="g299" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="945.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g299)"/>
+<text class="value" x="946.8" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="946.8" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="946.8" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g300" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="948.6" y="422.0" width="2" height="3.0" rx="4" fill="url(#g300)"/>
+<text class="value" x="949.6" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="949.6" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="949.6" y="465" text-anchor="middle" font-size="11">50 req · 0 ✗</text>
+<defs><linearGradient id="g301" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="951.4" y="422.0" width="2" height="3.0" rx="4" fill="url(#g301)"/>
+<text class="value" x="952.4" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="952.4" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="952.4" y="465" text-anchor="middle" font-size="11">33 req · 0 ✗</text>
+<defs><linearGradient id="g302" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="954.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g302)"/>
+<text class="value" x="955.1" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="955.1" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="955.1" y="465" text-anchor="middle" font-size="11">50 req · 0 ✗</text>
+<defs><linearGradient id="g303" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="956.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g303)"/>
+<text class="value" x="957.9" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="957.9" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="957.9" y="465" text-anchor="middle" font-size="11">28 req · 0 ✗</text>
+<defs><linearGradient id="g304" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="959.7" y="305.2" width="2" height="119.8" rx="4" fill="url(#g304)"/>
+<text class="value" x="960.7" y="297.2" text-anchor="middle" fill="#f59e0b">12.0</text>
+<text class="axis" x="960.7" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="960.7" y="465" text-anchor="middle" font-size="11">36 req · 12 ✗</text>
+<defs><linearGradient id="g305" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="962.5" y="415.0" width="2" height="10.0" rx="4" fill="url(#g305)"/>
+<text class="value" x="963.5" y="407.0" text-anchor="middle" fill="#f59e0b">1.0</text>
+<text class="axis" x="963.5" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="963.5" y="465" text-anchor="middle" font-size="11">21 req · 1 ✗</text>
+<defs><linearGradient id="g306" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="965.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g306)"/>
+<text class="value" x="966.3" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="966.3" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="966.3" y="465" text-anchor="middle" font-size="11">29 req · 0 ✗</text>
+<defs><linearGradient id="g307" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="968.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g307)"/>
+<text class="value" x="969.1" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="969.1" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="969.1" y="465" text-anchor="middle" font-size="11">51 req · 0 ✗</text>
+<defs><linearGradient id="g308" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="970.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g308)"/>
+<text class="value" x="971.9" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="971.9" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="971.9" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g309" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="973.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g309)"/>
+<text class="value" x="974.7" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="974.7" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="974.7" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g310" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="976.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g310)"/>
+<text class="value" x="977.5" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="977.5" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="977.5" y="465" text-anchor="middle" font-size="11">63 req · 0 ✗</text>
+<defs><linearGradient id="g311" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="979.3" y="422.0" width="2" height="3.0" rx="4" fill="url(#g311)"/>
+<text class="value" x="980.3" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="980.3" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="980.3" y="465" text-anchor="middle" font-size="11">72 req · 0 ✗</text>
+<defs><linearGradient id="g312" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="982.1" y="422.0" width="2" height="3.0" rx="4" fill="url(#g312)"/>
+<text class="value" x="983.1" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="983.1" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="983.1" y="465" text-anchor="middle" font-size="11">93 req · 0 ✗</text>
+<defs><linearGradient id="g313" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="984.9" y="422.0" width="2" height="3.0" rx="4" fill="url(#g313)"/>
+<text class="value" x="985.9" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="985.9" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="985.9" y="465" text-anchor="middle" font-size="11">69 req · 0 ✗</text>
+<defs><linearGradient id="g314" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="987.7" y="422.0" width="2" height="3.0" rx="4" fill="url(#g314)"/>
+<text class="value" x="988.7" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="988.7" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="988.7" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g315" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="990.5" y="422.0" width="2" height="3.0" rx="4" fill="url(#g315)"/>
+<text class="value" x="991.5" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="991.5" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="991.5" y="465" text-anchor="middle" font-size="11">68 req · 0 ✗</text>
+<defs><linearGradient id="g316" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="993.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g316)"/>
+<text class="value" x="994.2" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="994.2" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="994.2" y="465" text-anchor="middle" font-size="11">72 req · 0 ✗</text>
+<defs><linearGradient id="g317" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="996.0" y="422.0" width="2" height="3.0" rx="4" fill="url(#g317)"/>
+<text class="value" x="997.0" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="997.0" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="997.0" y="465" text-anchor="middle" font-size="11">53 req · 0 ✗</text>
+<defs><linearGradient id="g318" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="998.8" y="422.0" width="2" height="3.0" rx="4" fill="url(#g318)"/>
+<text class="value" x="999.8" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="999.8" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="999.8" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g319" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="1001.6" y="195.4" width="2" height="229.6" rx="4" fill="url(#g319)"/>
+<text class="value" x="1002.6" y="187.4" text-anchor="middle" fill="#f59e0b">23.0</text>
+<text class="axis" x="1002.6" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="1002.6" y="465" text-anchor="middle" font-size="11">67 req · 23 ✗</text>
+<defs><linearGradient id="g320" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="1004.4" y="365.1" width="2" height="59.9" rx="4" fill="url(#g320)"/>
+<text class="value" x="1005.4" y="357.1" text-anchor="middle" fill="#f59e0b">6.0</text>
+<text class="axis" x="1005.4" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="1005.4" y="465" text-anchor="middle" font-size="11">44 req · 6 ✗</text>
+<defs><linearGradient id="g321" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="1007.2" y="422.0" width="2" height="3.0" rx="4" fill="url(#g321)"/>
+<text class="value" x="1008.2" y="414.0" text-anchor="middle" fill="#f59e0b">0.0</text>
+<text class="axis" x="1008.2" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="1008.2" y="465" text-anchor="middle" font-size="11">13 req · 0 ✗</text>
+<text class="axis" x="22" y="270" text-anchor="middle" transform="rotate(-90 22 270)">requêtes</text>
+</svg>

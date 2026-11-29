@@ -1,0 +1,4 @@
+scenario,requests,failures,availability_pct,p95_ms,invalid_durations,source
+lb1-failure-run1,782,2,99.74424552429667,3037.6966743,0,raw JSONL
+lb1-failure-run2,850,1,99.88235294117646,2782.8151946499997,0,raw JSONL
+lb1-failure-run3,982,1,99.89816700610999,2652.3556929499996,0,raw JSONL
