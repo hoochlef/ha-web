@@ -1345,5 +1345,5 @@ Cette différence représente, pour un site e-commerce, la différence entre **p
 
 ---
 
-*Rapport généré le 29 novembre 2026 · MASTÈRE CCDAD · ISET Sousse · Pr Noureddine GRASSA*
+*Rapport généré le 29 novembre 2026 *
 
