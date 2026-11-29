@@ -2,4 +2,11 @@
 .vagrant/
 
 ansible/.vault_pass
-results/*.csv
+
+# Local debug and generated artifacts
+vagrant-debug.log
+__pycache__/
+*.py[cod]
+results/archive/
+results/sre/*.jsonl
+scripts/sre/archive/

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font:14px Arial;fill:#172033}.title{font-size:22px;font-weight:bold}</style>
+<text class="title" x="90" y="35">Requêtes en échec par scénario</text>
+<line x1="90" y1="350.0" x2="850" y2="350.0" stroke="#ddd"/>
+<text x="82" y="355.0" text-anchor="end">0.0</text>
+<line x1="90" y1="294.0" x2="850" y2="294.0" stroke="#ddd"/>
+<text x="82" y="299.0" text-anchor="end">8.6</text>
+<line x1="90" y1="238.0" x2="850" y2="238.0" stroke="#ddd"/>
+<text x="82" y="243.0" text-anchor="end">17.2</text>
+<line x1="90" y1="182.0" x2="850" y2="182.0" stroke="#ddd"/>
+<text x="82" y="187.0" text-anchor="end">25.8</text>
+<line x1="90" y1="126.0" x2="850" y2="126.0" stroke="#ddd"/>
+<text x="82" y="131.0" text-anchor="end">34.4</text>
+<line x1="90" y1="70.0" x2="850" y2="70.0" stroke="#ddd"/>
+<text x="82" y="75.0" text-anchor="end">43.0</text>
+<rect x="100.6" y="349.0" width="29.4" height="1.0" fill="#2563eb"/>
+<text x="115.3" y="370" text-anchor="middle">baseline-202</text>
+<rect x="151.3" y="349.0" width="29.4" height="1.0" fill="#2563eb"/>
+<text x="166.0" y="370" text-anchor="middle">baseline-202</text>
+<rect x="202.0" y="349.0" width="29.4" height="1.0" fill="#2563eb"/>
+<text x="216.7" y="370" text-anchor="middle">baseline-202</text>
+<rect x="252.6" y="349.0" width="29.4" height="1.0" fill="#2563eb"/>
+<text x="267.3" y="370" text-anchor="middle">ha-steady-20</text>
+<rect x="303.3" y="349.0" width="29.4" height="1.0" fill="#2563eb"/>
+<text x="318.0" y="370" text-anchor="middle">ha-steady-20</text>
+<rect x="354.0" y="349.0" width="29.4" height="1.0" fill="#2563eb"/>
+<text x="368.7" y="370" text-anchor="middle">ha-steady-20</text>
+<rect x="404.6" y="310.9" width="29.4" height="39.1" fill="#2563eb"/>
+<text x="419.3" y="370" text-anchor="middle">lb1-failure-</text>
+<rect x="455.3" y="317.4" width="29.4" height="32.6" fill="#2563eb"/>
+<text x="470.0" y="370" text-anchor="middle">lb1-failure-</text>
+<rect x="506.0" y="324.0" width="29.4" height="26.0" fill="#2563eb"/>
+<text x="520.7" y="370" text-anchor="middle">lb1-failure-</text>
+<rect x="556.6" y="349.0" width="29.4" height="1.0" fill="#2563eb"/>
+<text x="571.3" y="370" text-anchor="middle">rolling-upda</text>
+<rect x="607.3" y="349.0" width="29.4" height="1.0" fill="#2563eb"/>
+<text x="622.0" y="370" text-anchor="middle">rolling-upda</text>
+<rect x="658.0" y="167.7" width="29.4" height="182.3" fill="#2563eb"/>
+<text x="672.7" y="370" text-anchor="middle">web1-failure</text>
+<rect x="708.6" y="70.0" width="29.4" height="280.0" fill="#2563eb"/>
+<text x="723.3" y="370" text-anchor="middle">web1-failure</text>
+<rect x="759.3" y="96.0" width="29.4" height="254.0" fill="#2563eb"/>
+<text x="774.0" y="370" text-anchor="middle">web1-failure</text>
+<rect x="810.0" y="161.2" width="29.4" height="188.8" fill="#2563eb"/>
+<text x="824.7" y="370" text-anchor="middle">web1-failure</text>
+<text x="90" y="420">requêtes; source k6 summary and/or raw JSONL</text></svg>
