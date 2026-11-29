@@ -9,6 +9,27 @@
   hosts: web
   become: true
   serial: 1
+  pre_tasks:
+    - name: Wait for MariaDB on the data VM
+      ansible.builtin.wait_for:
+        host: "{{ db_host }}"
+        port: 3306
+        state: started
+        timeout: 180
+
+    - name: Wait for Redis on the data VM
+      ansible.builtin.wait_for:
+        host: "{{ redis_host }}"
+        port: 6379
+        state: started
+        timeout: 180
+
+    - name: Wait for NFS on the data VM
+      ansible.builtin.wait_for:
+        host: "{{ nfs_server }}"
+        port: 2049
+        state: started
+        timeout: 180
   roles:
     - web
 
