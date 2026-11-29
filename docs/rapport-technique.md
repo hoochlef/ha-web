@@ -1,1349 +1,317 @@
-﻿# Rapport Technique — Projet 04
-# Hébergement Web Haute Disponibilité
+# Rapport technique — Projet 04
+## Hébergement web haute disponibilité — CCDAD-Shop
 
-| | |
-|---|---|
-| **Formation** | Mastère CCDAD — Administration Système, Cloud, DevOps & SRE |
-| **Établissement** | ISET Sousse |
-| **Encadrant** | Pr Noureddine GRASSA |
-| **Année universitaire** | 2026-2027 |
-| **Niveau de difficulté** | ★★ |
-| **Environnement** | VMs locales VMware Desktop / Vagrant |
+**Binôme : Omrane HAHA et Amine Hochlef**
 
----
+**Formation :** Mastère CCDAD — Administration système, Cloud, DevOps & SRE
 
-## Table des matières
+**Établissement :** ISET Sousse · **Encadrant :** Pr Noureddine GRASSA
 
-1. [Contexte et objectifs](#1-contexte-et-objectifs)
-2. [Glossaire des notions techniques](#2-glossaire-des-notions-techniques)
-3. [Architecture du système](#3-architecture-du-système)
-4. [Déploiement — Infrastructure as Code](#4-déploiement--infrastructure-as-code)
-5. [Configuration technique détaillée](#5-configuration-technique-détaillée)
-6. [Protocole de test SRE](#6-protocole-de-test-sre)
-7. [Résultats et graphiques](#7-résultats-et-graphiques)
-8. [Analyse des résultats](#8-analyse-des-résultats)
-9. [Comparaison avant / après](#9-comparaison-avant--après)
-10. [Mise à jour sans interruption](#10-mise-à-jour-sans-interruption)
-11. [Sécurité](#11-sécurité)
-12. [Limites du système](#12-limites-du-système)
-13. [Recommandations](#13-recommandations)
-14. [Usage de l'intelligence artificielle](#14-usage-de-lintelligence-artificielle)
-15. [Conclusion](#15-conclusion)
+**Année universitaire :** 2026–2027 · **Environnement :** Windows 11, VMware Workstation, Vagrant et WSL2 Ubuntu
 
----
+**Date des mesures présentées :** 29 novembre 2026
 
-## 1. Contexte et objectifs
+> Projet de laboratoire et de démonstration. CCDAD-Shop est un site WordPress de test ; il ne traite aucune donnée client de production.
 
-### 1.1 Situation initiale — Le problème
+<!-- PAGEBREAK -->
 
-**CCDAD-Corp** exploite un site de commerce en ligne (WordPress). L'infrastructure initiale repose sur un **serveur unique Apache/mod_php**. Cette architecture présente trois défauts critiques :
+# Synthèse et vérification du sujet
 
-| Problème | Impact métier |
-|---|---|
-| Serveur unique | Toute panne matérielle arrête les ventes → perte de chiffre d'affaires |
-| Mises à jour avec interruption | Chaque déploiement nécessite un arrêt du service |
-| Pas de redondance | La moindre surcharge provoque des délais ou des erreurs |
+Le sujet demande de remplacer un serveur Apache/mod_php unique par deux serveurs applicatifs, protégés par deux load balancers HAProxy/Keepalived, avec une VIP, TLS, partage des sessions et des fichiers, tests de charge et de panne, mesure de disponibilité, et procédure de mise à jour progressive. Le dépôt fournit les playbooks Ansible, les templates, les scripts de test, des résultats horodatés et un tableau de supervision WordPress.
 
-**Coût d'une heure d'interruption** : pour un site e-commerce, chaque minute d'indisponibilité représente des ventes perdues, une dégradation de l'image de marque et un impact SEO négatif (Google pénalise les sites inaccessibles).
+## État des critères du mini-projet
 
-### 1.2 Objectif contractuel — SLO 99,9 %
-
-L'objectif contractuel fixé est une disponibilité de **99,9 %** (SLO — Service Level Objective).
-
-| Niveau SLA | Downtime/an | Downtime/mois | Downtime/jour |
-|---|---:|---:|---:|
-| 99,0 % | 3 jours 15 h | 7 h 18 min | 14 min 24 s |
-| **99,9 %** | **8 h 46 min** | **43 min 50 s** | **1 min 26 s** |
-| 99,99 % | 52 min 36 s | 4 min 23 s | 8,6 s |
-| 99,999 % | 5 min 15 s | 26 s | 0,86 s |
-
-> **En pratique :** 99,9 % signifie qu'une panne de plus de **86 secondes par jour** viole le SLO.
-
-### 1.3 Objectifs techniques du projet
-
-1. Migrer de **Apache/mod_php** vers **Nginx + PHP-FPM** et mesurer le gain de performance
-2. Mettre en place un **équilibreur de charge redondant** (HAProxy + Keepalived + VIP)
-3. Assurer la **terminaison TLS** avec renouvellement automatique des certificats
-4. Partager les **sessions PHP** (Redis) et les **fichiers** (NFS) entre serveurs web
-5. Réaliser des **tests de charge** (k6) avant/après et documenter les résultats
-6. Simuler la **panne d'un équilibreur** et d'un **serveur web** pendant un test de charge
-7. Calculer la **disponibilité observée** et la comparer au SLO
-8. Démontrer des **mises à jour sans coupure** (rolling update)
-
----
-
-## 2. Glossaire des notions techniques
-
-Cette section explique chaque technologie et concept utilisé dans le projet, du plus simple au plus complexe.
-
----
-
-### 2.1 Apache HTTP Server
-
-**Apache** (ou Apache HTTP Server) est le serveur web le plus utilisé au monde depuis les années 1990. Dans notre architecture initiale (baseline), il est configuré avec le module **mod_php**.
-
-**mod_php** : module Apache qui intègre l'interpréteur PHP **directement dans le processus Apache**. Chaque processus Apache embarque une copie complète de PHP en mémoire, même pour servir des fichiers statiques (images, CSS). Cela gaspille de la mémoire et limite la scalabilité.
-
-```
-Requête HTTP → Apache (processus lourd) → mod_php (PHP intégré) → Réponse
-```
-
-**Avantage :** Configuration simple, tout-en-un.
-**Inconvénient :** Consommation mémoire élevée, mauvaise scalabilité, rechargement complet si PHP change.
-
----
-
-### 2.2 Nginx
-
-**Nginx** (prononcer "engine-x") est un serveur web haute performance créé en 2004 par Igor Sysoev, initialement pour résoudre le problème "C10K" (gérer 10 000 connexions simultanées sur un seul serveur).
-
-**Architecture événementielle :** Contrairement à Apache qui crée un thread ou processus par connexion, Nginx utilise un **modèle asynchrone non-bloquant**. Un seul processus Nginx peut gérer des milliers de connexions simultanées en attente d'I/O.
-
-```
-Requête HTTP → Nginx (1 worker, non-bloquant) → Fichier statique : réponse directe
-                                               → PHP : délégué à PHP-FPM via socket Unix
-```
-
-**Dans notre projet :** Nginx sert les fichiers statiques WordPress et passe les requêtes PHP à PHP-FPM via une **socket Unix** (`/run/php/php-fpm.sock`), ce qui est plus rapide que TCP.
-
----
-
-### 2.3 PHP-FPM (FastCGI Process Manager)
-
-**PHP-FPM** est un gestionnaire de processus PHP qui implémente le protocole **FastCGI**. Il fonctionne comme un service indépendant du serveur web.
-
-**Fonctionnement :**
-- PHP-FPM maintient un **pool de processus PHP** pré-démarrés (workers)
-- Nginx envoie les requêtes PHP via le protocole FastCGI
-- PHP-FPM exécute le script et retourne la réponse à Nginx
-- Les workers peuvent être recycled sans toucher à Nginx
-
-```
-Client → Nginx (connexions HTTP, fichiers statiques)
-              ↓ FastCGI (socket Unix)
-         PHP-FPM Pool (workers PHP)
-              ↓
-         WordPress (PHP) → MariaDB
-```
-
-**Avantages vs mod_php :**
-| | Apache + mod_php | Nginx + PHP-FPM |
+| Critère du sujet | État | Éléments observés et réserve |
 |---|---|---|
-| Mémoire par connexion | ~20-40 MB (PHP intégré) | ~5-10 MB (Nginx léger) |
-| Fichiers statiques | PHP chargé inutilement | Nginx direct, pas de PHP |
-| Redémarrage PHP | Redémarre Apache | Redémarre PHP-FPM seulement |
-| Scalabilité | Limitée | Excellente |
+| Deux serveurs applicatifs | Couvert | WordPress déployé sur `web1` et `web2` par le rôle Ansible `web`. |
+| HAProxy, contrôles, statistiques et VRRP | Couvert dans la configuration | Deux load balancers, VIP Keepalived, health check `/healthz` et statistiques sur `:8404`. Les précontrôles montrent les deux HAProxy actifs ; la lecture des stats a été montrée sur `lb1`. |
+| Sessions partagées | Démontré | La page `/info.php` et le tableau de bord montrent des compteurs croissants en passant par plusieurs nœuds. |
+| Fichiers partagés | Configuré, preuve croisée à compléter | Les deux web montent le même export NFS ; la sonde de stockage et les uploads affichés sont OK. Conserver la sortie du test de lecture web1→web2 pour la soutenance. |
+| Tests avant/après | Réalisés, gain non démontré | Baseline et HA ont zéro erreur HTTP, mais les p95 dépassent 2 s et le débit observé n’augmente pas. Conditions de test variables. |
+| Pannes web et load balancer | Réalisé | Quatre campagnes de panne ont produit des erreurs mesurées. Toutes les bascules ne respectent pas le SLO de 99,9 %. |
+| Disponibilité vs SLO | Mesurée | Fonctionnement normal 100 % ; pannes web et `lb2` sous 99,9 % ; `lb1` à environ 99,85 %, donc également sous la cible. |
+| Mise à jour progressive | Démontrée une fois | Un déploiement a terminé sur les deux nœuds sans échec HTTP ; une première tentative a été annulée après expiration du délai de drainage. |
+| TLS et renouvellement | Configuré dans Ansible | Certificat auto-signé renouvelé automatiquement ; l’exécution effective du timer n’est pas attestée par les sorties collectées. Les certificats des deux LB sont indépendants. |
+| Sécurité et dépôt reproductible | Partiel | Secrets de base de données et WordPress gérés par Vault. Un secret VRRP apparaît encore en clair dans les variables Ansible : le déplacer dans Vault avant livraison publique. |
 
----
+**Verdict :** l’architecture et les scénarios pédagogiques sont en place, mais tous les critères ne sont pas « OK » au sens de l’évaluation. Le SLO de 99,9 % n’est pas atteint durant les pannes, le gain de performance n’est pas établi, et deux preuves opérationnelles restent à consolider : le timer TLS et la lecture NFS inter-nœuds.
 
-### 2.4 HAProxy (High Availability Proxy)
+<!-- PAGEBREAK -->
 
-**HAProxy** est un logiciel libre d'**équilibrage de charge** (load balancer) et de proxy TCP/HTTP haute performance. Créé par Willy Tarreau, il est utilisé par des millions de sites web dont GitHub, Twitter, Reddit.
+# 1. Contexte, objectifs et périmètre
 
-#### Rôle dans notre architecture
+## 1.1 Problème étudié
 
-HAProxy reçoit **toutes** les requêtes clients via la VIP et les distribue entre `web1` et `web2`.
+Le scénario pédagogique de CCDAD-Corp part d’un site marchand hébergé sur un seul serveur Apache/mod_php. Un arrêt de ce serveur rend le site indisponible ; les mises à jour peuvent aussi interrompre le service. Le projet vise à introduire de la redondance applicative et réseau, puis à mesurer son comportement sous charge.
 
+L’application retenue est WordPress, sous le nom **CCDAD-Shop**. Elle sert à tester les fonctions du laboratoire. Le SLO de disponibilité de **99,9 %** est une cible de comparaison, pas une garantie contractuelle ni une mesure de disponibilité mensuelle.
+
+## 1.2 Objectifs
+
+- Comparer une baseline Apache/mod_php à deux nœuds Nginx/PHP-FPM.
+- Distribuer les requêtes via HAProxy et déplacer une VIP avec Keepalived/VRRP.
+- Partager l’état de session PHP avec Redis et les médias WordPress avec NFS.
+- Terminer TLS sur les load balancers et automatiser le renouvellement du certificat de laboratoire.
+- Mesurer les performances, les erreurs et la disponibilité sous trafic normal, panne et mise à jour.
+- Identifier les limites et proposer des corrections appuyées par des mesures.
+
+## 1.3 Choix de l’environnement
+
+Le sujet propose des machines locales ou Proxmox. Le binôme utilise Windows 11, VMware Workstation et Vagrant, avec WSL2 Ubuntu comme poste Ansible/SRE. Ce choix permet d’isoler six rôles de VM sur la machine disponible et de rejouer les playbooks. Il ne fournit pas de redondance matérielle : toutes les VM dépendent du même ordinateur.
+
+<!-- PAGEBREAK -->
+
+# 2. Architecture de la solution
+
+## 2.1 Nœuds et réseau
+
+Les VM utilisent Debian 12. Chaque nœud dispose d’un adaptateur NAT pour l’accès sortant et d’un adaptateur privé sur `192.168.122.0/24`. Les adresses sont centralisées dans `ansible/group_vars/all/lab-network.json`.
+
+| Nœud | Adresse privée | Rôle et services |
+|---|---:|---|
+| `lb1` | `192.168.122.21` | HAProxy, TLS, Keepalived — propriétaire initial préféré de la VIP |
+| `lb2` | `192.168.122.22` | HAProxy, TLS, Keepalived — secours VRRP |
+| VIP | `192.168.122.100` | Point d’entrée HTTPS du site |
+| `web1` | `192.168.122.11` | Nginx, PHP-FPM 8.2, WordPress |
+| `web2` | `192.168.122.12` | Nginx, PHP-FPM 8.2, WordPress |
+| `data` | `192.168.122.30` | MariaDB, Redis, serveur NFS |
+| `baseline` | `192.168.122.10` | VM facultative Apache/mod_php, arrêtée pendant les tests HA |
+
+La configuration Vagrant déclare le réseau privé avec `auto_config: false`. Le bon fonctionnement dépend donc du réseau VMnet et de la configuration de l’interface dans la VM ; les adresses Ansible doivent être vérifiées après démarrage. WSL2 en mode NAT peut ne pas router vers VMnet1 même lorsque Windows atteint les VM.
+
+## 2.2 Flux de requête
+
+1. Le client ouvre HTTPS vers la VIP.
+2. HAProxy, sur le LB propriétaire, termine TLS et répartit les requêtes HTTP vers `web1` et `web2` en round-robin.
+3. Nginx sert les ressources et transmet les scripts PHP à PHP-FPM via socket Unix.
+4. WordPress utilise MariaDB sur `data`. PHP-FPM stocke les sessions dans Redis.
+5. Les deux nœuds web voient le même chemin `wp-content/uploads`, monté depuis l’export NFS.
+6. HAProxy vérifie `/healthz` et retire un nœud qui ne répond plus avec le statut attendu.
+
+Les statistiques HAProxy sont configurées sur le port `8404` des deux LB. L’accès doit rester limité au réseau de laboratoire : l’interface actuelle n’a pas d’authentification dédiée.
+
+## 2.3 Redondance et limites structurelles
+
+Keepalived annonce la VIP par VRRP ; `lb1` a la priorité initiale la plus élevée. HAProxy répartit entre les web nœuds et vérifie leurs dépendances. Redis rend les sessions PHP accessibles aux deux web nœuds ; le partage ne repose pas sur une affinité de session HAProxy.
+
+La VM `data` reste un point unique de défaillance. Une panne de cette VM affecterait simultanément WordPress/MariaDB, les sessions Redis et les fichiers NFS. La solution démontre la haute disponibilité des couches LB et web, pas celle du stockage de données.
+
+<!-- PAGEBREAK -->
+
+# 3. Mise en œuvre technique
+
+## 3.1 Infrastructure as Code
+
+Le `Vagrantfile` définit les VM Debian 12 et leurs ressources. Les playbooks Ansible sont séparés par rôle :
+
+- `ansible/site.yml` : data, web, puis load balancers ; le rôle web est appliqué en série.
+- `ansible/baseline.yml` : déploiement facultatif Apache/mod_php.
+- `ansible/roles/data` : MariaDB, Redis, export NFS et compte de service partagé.
+- `ansible/roles/web` : Nginx, PHP-FPM, WordPress, `/healthz`, page de session et montage NFS.
+- `ansible/roles/load_balancer` : HAProxy, Keepalived, certificat et timer systemd.
+
+Le dépôt contient des inventaires distincts pour le laboratoire et VMware. `inventory-vmware.ini` doit pointer vers les clés SSH privées présentes dans WSL. Le mot de passe Vault n’est pas documenté dans ce rapport et ne doit pas être commité.
+
+## 3.2 Santé et équilibrage
+
+L’endpoint PHP `/healthz` renvoie un état JSON et un statut HTTP. Il vérifie le fonctionnement PHP, une requête MariaDB, Redis et la présence du point de montage uploads. Le test de stockage du plugin va plus loin : création, écriture, lecture et suppression d’un fichier temporaire sous `www-data`.
+
+La configuration HAProxy actuelle utilise des vérifications fréquentes (intervalle de 500 ms, `fastinter` 200 ms, deux échecs), `timeout connect` de 2 s, `redispatch` et `abortonclose`. Ces réglages ont été déployés avant les campagnes présentées. Malgré cela, les mesures de panne montrent qu’une amélioration de configuration ne suffit pas à garantir le SLO.
+
+## 3.3 TLS et certificats
+
+HAProxy écoute sur le port 443 avec HTTP/2 négocié, redirige le port 80 vers HTTPS et transmet le trafic aux backends sur le réseau privé en HTTP. Le rôle Ansible génère un certificat auto-signé de 30 jours avec l’adresse de la VIP dans les SAN. Un timer systemd persistant vérifie le certificat chaque jour ; le script le renouvelle lorsqu’il reste sept jours ou moins, installe le PEM de façon atomique et recharge HAProxy s’il est actif.
+
+Ce mécanisme est un renouvellement automatique de certificat local, pas une émission ACME ni une chaîne de confiance publique. Chaque LB génère son certificat séparément ; une bascule de VIP peut présenter une autre empreinte et provoquer un nouvel avertissement navigateur. Les sorties de précontrôle disponibles ne vérifient pas encore l’état du timer sur les deux VM.
+
+## 3.4 Sessions, CRUD et stockage partagé
+
+La page `/info.php` incrémente un compteur PHP en session. La sonde du plugin l’appelle via la VIP et réutilise le cookie de session. L’interface a montré des réponses alternant entre `web1` et `web2`, avec un compteur progressif. Elle affiche également une empreinte SHA-256 tronquée de l’ID de session, sans exposer le jeton.
+
+Le plugin comprend des tests temporaires MariaDB et Redis, un catalogue de produits de test CRUD persistant et une sonde de stockage. Les tests temporaires sont nettoyés ; les produits du catalogue restent présents jusqu’à leur suppression par l’administrateur. L’upload accepte les formats autorisés (JPG, PNG, GIF, PDF, TXT) et limite le fichier à 5 Mio dans `wp-content/uploads/ccdshop-supervision`.
+
+<!-- PAGEBREAK -->
+
+# 4. Déploiement, sécurité et reproductibilité
+
+## 4.1 Séquence de déploiement
+
+Depuis PowerShell à la racine du projet, les VM sont lancées avec le fournisseur VMware, data en premier. Depuis WSL, l’inventaire et le playbook provisionnent ensuite le cluster. Le démarrage Vagrant et le provisionnement Ansible sont deux étapes distinctes.
+
+```powershell
+vagrant up --provider=vmware_desktop data
+vagrant up --provider=vmware_desktop --no-parallel web1 web2 lb1 lb2
 ```
-Client HTTPS → HAProxy (VIP:443) → web1:80  (round-robin)
-                                 → web2:80
-```
-
-#### Composants clés de notre configuration
-
-**1. Frontend** : point d'entrée, écoute les connexions clients
-```
-frontend web_https
-    bind *:443 ssl crt /etc/haproxy/certs/ha-web.pem alpn h2,http/1.1
-    # Termine TLS ici, distribue en HTTP non-chiffré vers les backends
-```
-
-**2. Backend** : groupe de serveurs cibles avec health checks
-```
-backend wordpress_web
-    balance roundrobin          ← algo de répartition : tour à tour
-    option httpchk GET /healthz ← vérifie que le serveur répond
-    http-check expect status 200
-    server web1 192.168.122.11:80 check inter 2s fall 3 rise 2
-    server web2 192.168.122.12:80 check inter 2s fall 3 rise 2
-```
-
-**3. Health checks** : HAProxy interroge `/healthz` sur chaque serveur web toutes les 2 secondes
-- Si 3 checks consécutifs échouent (`fall 3`) → serveur marqué **DOWN**, retiré du pool
-- Si 2 checks consécutifs réussissent (`rise 2`) → serveur réintégré **UP**
-
-**4. Algorithmes d'équilibrage disponibles :**
-
-| Algorithme | Description | Cas d'usage |
-|---|---|---|
-| `roundrobin` | Tour à tour | Serveurs homogènes — **notre choix** |
-| `leastconn` | Connexions les moins actives | Requêtes longues |
-| `source` | Hash de l'IP source | Sessions persistantes par IP |
-| `uri` | Hash de l'URI | Mise en cache |
-
-**5. Statistiques HAProxy** : interface web de monitoring sur le port 8404 (`http://192.168.122.21:8404/`)
-
-**6. Socket runtime** : `/run/haproxy/admin.sock` — permet de modifier la configuration à chaud sans redémarrage (utilisé pour le rolling update : `set server state drain/ready`)
-
----
-
-### 2.5 Keepalived et VRRP
-
-#### VRRP — Virtual Router Redundancy Protocol
-
-**VRRP** (RFC 3768) est un protocole réseau standard qui permet à plusieurs machines de partager une **adresse IP virtuelle** (VIP). Un seul nœud est MASTER à la fois et détient l'IP ; les autres sont en BACKUP.
-
-```
-     INTERNET
-         │
-   192.168.122.100  ← Adresse IP Virtuelle (VIP)
-     ┌───┴────┐
-     │  lb1   │  MASTER (priorité 150) ← détient la VIP
-     │ HAProxy│    │  Annonces VRRP toutes les 1 s (advert_int 1)
-     └────────┘    │
-     ┌─────────────┘
-     │  lb2   │  BACKUP (priorité 100) ← surveille lb1
-     │ HAProxy│
-     └────────┘
-```
-
-**Mécanisme de bascule :**
-1. lb1 envoie des **annonces VRRP** (multicast/unicast) toutes les `advert_int` secondes
-2. Si lb2 ne reçoit plus d'annonce pendant `advert_int × fall` secondes → lb1 est considéré mort
-3. lb2 prend la VIP : il configure `192.168.122.100` sur sa propre interface réseau
-4. lb2 envoie un **ARP gratuit** pour mettre à jour les tables ARP du réseau
-5. Les clients continuent de parler à `192.168.122.100` → transparence totale
-
-**Délai de bascule dans notre config :**
-```
-vrrp_script check_haproxy {
-    interval 2   ← vérifie HAProxy toutes les 2 s
-    fall 2        ← 2 échecs → priorité diminue de 60
-    weight -60    ← lb1 (150-60=90) < lb2 (100) → lb2 devient MASTER
-}
-advert_int 1     ← annonce VRRP toutes les 1 s
-```
-Délai théorique : `interval × fall = 2 × 2 = 4 s` + 1-2 s de reconvergence ARP ≈ **5-6 s** max.
-
-#### Keepalived
-
-**Keepalived** est le logiciel Linux qui implémente VRRP (et LVS). Il surveille les services locaux via des scripts et pilote la VIP automatiquement.
-
----
-
-### 2.6 VIP — Virtual IP Address
-
-La **VIP** (Virtual IP Address, adresse IP virtuelle) est l'adresse `192.168.122.100` dans notre lab. Elle est :
-- Configurée sur `lb1` ou `lb2` (jamais les deux simultanément)
-- Visible par les clients comme l'adresse du service
-- Déplacée automatiquement par Keepalived/VRRP en cas de panne
-
-**Avantage :** Les clients (navigateurs, k6) ne connaissent que la VIP. Le basculement lb1→lb2 est **totalement transparent** : l'IP ne change pas, seul le serveur qui la détient change.
-
----
-
-### 2.7 Redis
-
-**Redis** (Remote Dictionary Server) est une base de données **clé-valeur en mémoire** ultra-rapide. Dans notre projet, il sert exclusivement au stockage des **sessions PHP**.
-
-#### Problème des sessions sans Redis
-
-Sans stockage centralisé, chaque serveur web a ses propres sessions en mémoire :
-```
-Requête 1 → web1 → crée session S1 (stockée sur web1)
-Requête 2 → web2 → ne connaît pas S1 → utilisateur déconnecté !
-```
-
-#### Solution avec Redis
-
-```
-web1 → Redis → lit/écrit session S1
-web2 → Redis → lit la même session S1
-```
-
-**Configuration PHP :**
-```ini
-session.save_handler = redis
-session.save_path = "tcp://192.168.122.30:6379?database=0&prefix=haweb:"
-```
-
-Toutes les sessions sont stockées sur `data:6379`. Peu importe quel serveur web répond, il lit la même session → **continuité de l'expérience utilisateur**.
-
----
-
-### 2.8 NFS — Network File System
-
-**NFS** est un protocole de partage de fichiers réseau standard sous Linux/Unix. Dans notre projet, il partage le répertoire **uploads de WordPress** entre web1 et web2.
-
-#### Problème sans NFS
-
-Un utilisateur upload une image → web1 la stocke localement → web2 ne la voit pas.
-
-#### Solution NFS
-
-```
-data:/srv/nfs/wordpress-uploads  ← source unique
-       ↑ montée NFS
-web1:/var/www/html/wp-content/uploads  → même fichiers
-web2:/var/www/html/wp-content/uploads  → même fichiers
-```
-
-**Configuration :**
-```
-# /etc/exports (data)
-/srv/nfs/wordpress-uploads  192.168.122.0/24(rw,sync,no_subtree_check)
-
-# /etc/fstab (web1 et web2)
-192.168.122.30:/srv/nfs/wordpress-uploads /var/www/html/wp-content/uploads nfs rw,_netdev,vers=4
-```
-
----
-
-### 2.9 MariaDB
-
-**MariaDB** est un fork communautaire de MySQL, créé par le fondateur original de MySQL après le rachat par Oracle. Compatible MySQL, il est le moteur de base de données relationnel par défaut de Debian.
-
-Dans notre projet : base de données WordPress (`wp_posts`, `wp_users`, `wp_options`, etc.). Instance unique sur `data`, accessible par web1 et web2 via TCP port 3306.
-
----
-
-### 2.10 TLS (Transport Layer Security)
-
-**TLS** est le protocole de chiffrement qui protège les communications HTTP → HTTPS. HAProxy **termine TLS** : il déchiffre les connexions HTTPS des clients et communique en HTTP non-chiffré avec les serveurs web internes (réseau privé).
-
-```
-Client ←─── TLS/HTTPS ───→ HAProxy ←─── HTTP ───→ web1/web2
-                (chiffré)              (interne, non chiffré)
-```
-
-**En-têtes de sécurité configurés :**
-| En-tête | Valeur | Protection |
-|---|---|---|
-| `Strict-Transport-Security` | `max-age=86400` | Force HTTPS pour 24h |
-| `X-Content-Type-Options` | `nosniff` | Interdit le MIME-sniffing |
-| `X-Frame-Options` | `SAMEORIGIN` | Anti-clickjacking |
-| `Referrer-Policy` | `strict-origin-when-cross-origin` | Contrôle les referrers |
-
-**Certificat :** auto-signé pour le lab (non reconnu par les navigateurs publics). Renouvellement automatique quotidien via un timer systemd.
-
----
-
-### 2.11 WordPress
-
-**WordPress** est le CMS (Content Management System) le plus utilisé au monde (~43 % du web). Basé sur PHP + MySQL, il gère le contenu du site, les utilisateurs, les médias et les thèmes.
-
-Dans notre lab : instance installée via **WP-CLI** (interface en ligne de commande pour WordPress), accessible via la VIP : `https://192.168.122.100/`.
-
----
-
-### 2.12 Ansible
-
-**Ansible** est un outil d'**Infrastructure as Code (IaC)** et d'automatisation. Il déploie et configure des serveurs via SSH sans agent. Les configurations sont écrites en YAML (playbooks).
-
-**Notre utilisation :**
-- Rôle `data` : installe MariaDB, Redis, NFS
-- Rôle `web` : installe Nginx, PHP-FPM, WordPress, monte NFS
-- Rôle `load_balancer` : installe HAProxy, Keepalived, génère les certificats TLS
 
 ```bash
-ansible-playbook -i ansible/inventory-vmware.ini ansible/site.yml
-```
-
----
-
-### 2.13 Vagrant
-
-**Vagrant** est un outil de gestion de VMs pour le développement. Il décrit l'infrastructure dans un `Vagrantfile` (Ruby) et crée/détruit les VMs automatiquement.
-
-```ruby
-# Vagrantfile — extrait
-config.vm.define "web1" do |n|
-    n.vm.hostname = "web1"
-    n.vm.network "private_network", ip: "192.168.122.11"
-    n.vm.provider("virtualbox") { |vb| vb.memory = 768 }
-end
-```
-
----
-
-### 2.14 k6 — Outil de test de charge
-
-**k6** (de Grafana Labs) est un outil de test de charge moderne, scriptable en JavaScript. Il simule des utilisateurs virtuels (VUs — Virtual Users) qui envoient des requêtes HTTP et mesure les performances.
-
-**Notre script de charge :**
-```javascript
-export const options = {
-    insecureSkipTLSVerify: true,  // certificat auto-signé
-    stages: [
-        { duration: '20s', target: 10 },   // montée : 0 → 10 VUs
-        { duration: '40s', target: 30 },   // plateau : 30 VUs simultanés
-        { duration: '20s', target:  0 },   // descente : 30 → 0 VUs
-    ],
-    thresholds: {
-        http_req_failed: ['rate<0.01'],      // < 1 % d'erreurs
-        http_req_duration: ['p(95)<2000'],   // p95 < 2 s
-    },
-};
-export default function () {
-    const response = http.get(`${BASE_URL}/`);
-    check(response, { 'status is 200': (r) => r.status === 200 });
-    sleep(0.2);  // pause entre requêtes
-}
-```
-
-**Métriques k6 produites :**
-
-| Métrique | Description |
-|---|---|
-| `http_reqs` | Nombre total de requêtes |
-| `http_req_failed` | Taux d'échec (non-2xx ou timeout) |
-| `http_req_duration` | Temps de réponse total |
-| `http_req_waiting` | Temps d'attente serveur (TTFB) |
-| `http_req_connecting` | Temps de connexion TCP |
-| `http_req_tls_handshaking` | Temps du handshake TLS |
-
----
-
-### 2.15 p95 (Percentile 95)
-
-Le **percentile 95** (p95) est une métrique statistique fondamentale en SRE. Il représente la valeur en dessous de laquelle se situent **95 % des mesures**.
-
-**Exemple :** Si le p95 de la latence est 2 000 ms, cela signifie que :
-- 95 % des requêtes ont répondu en moins de 2 secondes
-- 5 % des requêtes ont pris plus de 2 secondes (les plus lentes)
-
-**Pourquoi p95 et pas la moyenne ?**
-La **moyenne** est trompeuse : une poignée de requêtes très lentes peut la biaiser sans qu'on s'en rende compte. Le p95 capture l'**expérience des utilisateurs lents** sans être pollué par les cas extrêmes (p99, p999).
-
-```
-Latences mesurées (simplifiées) :
-100ms, 150ms, 200ms, ..., 1800ms, 1900ms, 2100ms, 5000ms, 8000ms
-
-Moyenne : ~800ms (semble bien)
-p95     : ~2100ms (5% des utilisateurs attendent > 2,1 secondes)
-p99     : ~6000ms (1% des utilisateurs attendent > 6 secondes)
-```
-
-**Seuil de notre SLO :** `p(95) < 2000ms` — 95 % des requêtes doivent répondre en moins de 2 secondes.
-
----
-
-### 2.16 SLA, SLO, SLI — Concepts SRE
-
-**SRE** (Site Reliability Engineering) est une discipline créée par Google pour appliquer les principes du génie logiciel à l'exploitation des systèmes.
-
-| Terme | Définition | Notre valeur |
-|---|---|---|
-| **SLI** (Service Level Indicator) | Métrique mesurée | Taux de succès des requêtes HTTP |
-| **SLO** (Service Level Objective) | Objectif interne | 99,9 % de disponibilité |
-| **SLA** (Service Level Agreement) | Contrat avec le client | 99,9 % (pénalités si non respecté) |
-| **Error Budget** | Budget d'indisponibilité | 8h 46min/an |
-
-**Formule de disponibilité :**
-
-$$\text{Disponibilité} = \frac{\text{requêtes} - \text{échecs}}{\text{requêtes}} \times 100$$
-
----
-
-### 2.17 Rolling Update (mise à jour sans interruption)
-
-Technique de déploiement qui met à jour les serveurs **un par un**, en gardant les autres en production :
-
-```
-État initial : web1 (v1.0) + web2 (v1.0) → 100% de trafic
-
-Étape 1 : web1 → DRAIN (plus de nouvelles connexions)
-          web2 (v1.0) → 100% de trafic
-          web1 → déploiement v2.0
-          web1 → vérification → READY
-          web1 (v2.0) + web2 (v1.0) → 50/50
-
-Étape 2 : web2 → DRAIN → déploiement v2.0 → READY
-
-État final : web1 (v2.0) + web2 (v2.0) → 100% de trafic
-```
-
-HAProxy **drains** un serveur via son socket runtime : `set server wordpress_web/web1 state drain` — les connexions en cours se terminent normalement, aucune nouvelle n'est acceptée.
-
----
-
-### 2.18 Round-Robin
-
-Algorithme d'équilibrage de charge qui distribue les requêtes **séquentiellement** :
-- Requête 1 → web1
-- Requête 2 → web2
-- Requête 3 → web1
-- Requête 4 → web2
-- ...
-
-Simple, efficace pour des serveurs de capacité identique. Pas de notion de charge réelle — si web1 traite une requête lente et web2 10 rapides, le prochain tour enverra quand même vers web1.
-
----
-
-## 3. Architecture du système
-
-### 3.1 Vue d'ensemble
-
-```mermaid
-flowchart TD
-    client["🖥️ Client\nNavigateur / k6"]
-    vip["🌐 VIP 192.168.122.100\nAdresse IP Virtuelle VRRP"]
-    
-    lb1["⚖️ lb1 · 192.168.122.21\nHAProxy + Keepalived\nMASTER — priorité 150"]
-    lb2["⚖️ lb2 · 192.168.122.22\nHAProxy + Keepalived\nBACKUP — priorité 100"]
-    
-    web1["🌍 web1 · 192.168.122.11\nNginx + PHP-FPM\nWordPress"]
-    web2["🌍 web2 · 192.168.122.12\nNginx + PHP-FPM\nWordPress"]
-    
-    data["🗄️ data · 192.168.122.30\nMariaDB :3306\nRedis :6379\nNFS :2049\n⚠️ SPOF"]
-    
-    baseline["📋 baseline · 192.168.122.10\nApache + mod_php\nWordPress — Référence"]
-
-    client -->|"HTTPS :443"| vip
-    vip -->|"VIP active"| lb1
-    vip -.->|"bascule VRRP\nsi lb1 ↓"| lb2
-    lb1 <-->|"VRRP unicast\nadvert 1s"| lb2
-    lb1 -->|"HTTP :80\ncheck /healthz"| web1
-    lb1 -->|"HTTP :80\ncheck /healthz"| web2
-    lb2 -->|"HTTP :80\ncheck /healthz"| web1
-    lb2 -->|"HTTP :80\ncheck /healthz"| web2
-    web1 -->|"TCP :3306"| data
-    web2 -->|"TCP :3306"| data
-    web1 -->|"TCP :6379\nsessions Redis"| data
-    web2 -->|"TCP :6379\nsessions Redis"| data
-    web1 -->|"NFS :2049\nuploads"| data
-    web2 -->|"NFS :2049\nuploads"| data
-    client -.->|"HTTP :80\ncomparaison"| baseline
-```
-
-### 3.2 Couches de redondance
-
-```mermaid
-flowchart LR
-    subgraph C1["Couche 1 — Réseau (VIP)"]
-        direction TB
-        K["Keepalived VRRP\nlb1 ↔ lb2\nBascule ~5s"]
-    end
-    subgraph C2["Couche 2 — Load Balancing (HAProxy)"]
-        direction TB
-        H["HAProxy\nHealth check /healthz\ninter 2s fall 3\nBascule ~6s"]
-    end
-    subgraph C3["Couche 3 — Applicative (Web)"]
-        direction TB
-        W["web1 + web2\nNginx + PHP-FPM\nWordPress"]
-    end
-    subgraph C4["Couche 4 — Données (SPOF)"]
-        direction TB
-        D["data\nMariaDB + Redis + NFS\n⚠️ Pas de redondance"]
-    end
-    C1 --> C2 --> C3 --> C4
-```
-
-### 3.3 Flux d'une requête HTTPS
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant VIP as VIP :443
-    participant LB as HAProxy (lb1)
-    participant W as web1 Nginx
-    participant P as PHP-FPM
-    participant R as Redis
-    participant DB as MariaDB
-
-    C->>VIP: HTTPS GET /
-    VIP->>LB: TCP (VIP appartient à lb1)
-    LB->>LB: Terminate TLS (déchiffrement)
-    LB->>W: HTTP GET / (round-robin)
-    W->>P: FastCGI (socket Unix)
-    P->>R: Session PHP (GET haweb:SESSID)
-    R-->>P: Données session
-    P->>DB: SELECT wp_posts...
-    DB-->>P: Résultats
-    P-->>W: HTML généré
-    W-->>LB: HTTP 200 + HTML
-    LB->>LB: Ajout en-têtes sécurité (HSTS...)
-    LB-->>C: HTTPS 200 + HTML
-```
-
-### 3.4 Tableau des composants
-
-| VM | IP | vCPU | RAM | Rôle | Services clés |
-|---|---|---|---|---|---|
-| `lb1` | 192.168.122.21 | 1 | 384 MB | Équilibreur principal | HAProxy, Keepalived (MASTER, prio 150) |
-| `lb2` | 192.168.122.22 | 1 | 384 MB | Équilibreur secondaire | HAProxy, Keepalived (BACKUP, prio 100) |
-| `web1` | 192.168.122.11 | 1 | 768 MB | Serveur applicatif | Nginx, PHP-FPM, WordPress |
-| `web2` | 192.168.122.12 | 1 | 768 MB | Serveur applicatif | Nginx, PHP-FPM, WordPress |
-| `data` | 192.168.122.30 | 1 | 512 MB | Données partagées | MariaDB, Redis, NFS |
-| `baseline` | 192.168.122.10 | 1 | 768 MB | Référence (désactivé par défaut) | Apache, mod_php, WordPress |
-| VIP | 192.168.122.100 | — | — | Adresse virtuelle | VRRP géré par Keepalived |
-
----
-
-## 4. Déploiement — Infrastructure as Code
-
-### 4.1 Structure du dépôt
-
-```
-ha-web/
-├── Vagrantfile                    ← Définition des VMs
-├── ansible/
-│   ├── site.yml                   ← Playbook principal
-│   ├── baseline.yml               ← Playbook baseline
-│   ├── inventory-vmware.ini       ← Inventaire VMware
-│   ├── ansible.cfg
-│   ├── group_vars/all/
-│   │   ├── lab-network.json       ← Adresses IP du lab
-│   │   └── vars.yml               ← Variables globales
-│   ├── host_vars/
-│   │   ├── lb1.yml                ← lb_priority: 150
-│   │   └── lb2.yml                ← lb_priority: 100
-│   └── roles/
-│       ├── data/                  ← MariaDB + Redis + NFS
-│       ├── web/                   ← Nginx + PHP-FPM + WordPress
-│       └── load_balancer/         ← HAProxy + Keepalived + TLS
-├── tests/load.js                  ← Script k6
-├── scripts/sre/                   ← Scripts de test SRE
-│   ├── lib.sh                     ← Bibliothèque commune
-│   ├── 00-prechecks.sh
-│   ├── 10-benchmark-baseline.sh
-│   ├── 11-benchmark-ha.sh
-│   ├── 20-panne-web1.sh
-│   ├── 21-panne-lb1.sh
-│   ├── 22-panne-lb2.sh
-│   ├── 23-panne-web2.sh
-│   ├── 30-rolling-update.sh
-│   ├── 40-analyse.py              ← Génération graphiques SVG
-│   └── 50-run-all.sh              ← Campagne complète
-└── results/sre/                   ← Résultats par session
-    ├── baseline-<STAMP>/
-    │   ├── *.jsonl                ← Données brutes k6
-    │   ├── *-summary.json
-    │   ├── rapport.md
-    │   └── graphs/*.svg
-    ├── web1-failure-<STAMP>/
-    ├── lb1-failure-<STAMP>/
-    └── ...
-```
-
-### 4.2 Commandes de déploiement
-
-```bash
-# 1. Démarrer les VMs
-vagrant up data
-vagrant up --no-parallel   # web1, web2, lb1, lb2
-
-# 2. Provisionner avec Ansible
-ansible-playbook -i ansible/inventory-vmware.ini ansible/site.yml
-
-# 3. Vérifier l'état
+ANSIBLE_CONFIG=ansible/ansible.cfg ANSIBLE_VAULT_PASSWORD_FILE=ansible/.vault_pass \
+  ansible-playbook -i ansible/inventory-vmware.ini ansible/site.yml
 bash scripts/sre/00-prechecks.sh
+bash scripts/sre/install-wordpress-plugin.sh
 ```
 
-### 4.3 Idempotence Ansible
-
-Chaque playbook Ansible est **idempotent** : exécuté plusieurs fois, il produit toujours le même résultat sans effets de bord. Par exemple, `CREATE DATABASE IF NOT EXISTS` ne recrée pas la base si elle existe déjà.
-
----
-
-## 5. Configuration technique détaillée
-
-### 5.1 HAProxy — `haproxy.cfg`
-
-```haproxy
-global
-    log /dev/log local0
-    chroot /var/lib/haproxy
-    stats socket /run/haproxy/admin.sock mode 660 level admin
-    maxconn 2048
-    daemon
-
-defaults
-    log global
-    mode http
-    timeout connect 5s
-    timeout client  30s
-    timeout server  30s
-    retries 3
-
-# Redirection HTTP → HTTPS
-frontend web_http
-    bind *:80
-    http-request redirect scheme https code 301
-
-# Terminaison TLS HTTPS
-frontend web_https
-    bind *:443 ssl crt /etc/haproxy/certs/ha-web.pem alpn h2,http/1.1
-    http-request set-header X-Forwarded-Proto https
-    option forwardfor                   # transmet l'IP réelle du client
-    # En-têtes de sécurité
-    http-response set-header Strict-Transport-Security "max-age=86400"
-    http-response set-header X-Content-Type-Options nosniff
-    http-response set-header X-Frame-Options SAMEORIGIN
-    http-response set-header Referrer-Policy strict-origin-when-cross-origin
-    default_backend wordpress_web
-
-# Pool de serveurs web
-backend wordpress_web
-    balance roundrobin
-    option httpchk GET /healthz
-    http-check expect status 200
-    server web1 192.168.122.11:80 check inter 2s fall 3 rise 2
-    server web2 192.168.122.12:80 check inter 2s fall 3 rise 2
-
-# Interface de statistiques
-listen statistics
-    bind *:8404
-    stats enable
-    stats uri /
-    stats refresh 10s
-```
-
-### 5.2 Keepalived — `keepalived.conf` (lb1)
-
-```
-global_defs {
-    router_id LB1
-    enable_script_security
-}
-
-vrrp_script check_haproxy {
-    script "/usr/bin/systemctl is-active --quiet haproxy"
-    interval 2         # vérification toutes les 2 s
-    fall 2             # 2 échecs → poids appliqué
-    rise 1             # 1 succès → retour normal
-    weight -60         # si haproxy mort : 150-60=90 < lb2(100) → bascule
-}
-
-vrrp_instance VI_1 {
-    state MASTER           # lb2 : BACKUP
-    interface eth1
-    virtual_router_id 51
-    priority 150           # lb2 : 100
-    advert_int 1           # annonce VRRP toutes les 1 s
-    unicast_src_ip 192.168.122.21
-    unicast_peer { 192.168.122.22 }
-    authentication {
-        auth_type PASS
-        auth_pass <vault>
-    }
-    virtual_ipaddress {
-        192.168.122.100 dev eth1
-    }
-    track_script { check_haproxy }
-}
-```
-
-### 5.3 Nginx — `nginx-site.conf`
-
-```nginx
-server {
-    listen 80 default_server;
-    root /var/www/html;
-    index index.php index.html;
-
-    # Endpoint de santé pour HAProxy (répond 200 "ok" immédiatement)
-    location = /healthz {
-        access_log off;
-        default_type text/plain;
-        return 200 "ok\n";
-    }
-
-    # WordPress : essaie fichier → dossier → index.php
-    location / {
-        try_files $uri $uri/ /index.php?$args;
-    }
-
-    # PHP → PHP-FPM via socket Unix
-    location ~ \.php$ {
-        include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
-        fastcgi_param HTTPS on;
-        fastcgi_param HTTP_X_FORWARDED_PROTO https;
-    }
-
-    # Sécurité : interdire l'exécution PHP dans uploads
-    location ~* /(?:uploads|files)/.*\.php$ {
-        deny all;
-    }
-
-    # Sécurité : cacher les fichiers .htaccess
-    location ~ /\.ht {
-        deny all;
-    }
-}
-```
-
----
-
-## 6. Protocole de test SRE
-
-### 6.1 Environnement de test
-
-| Paramètre | Valeur |
-|---|---|
-| Outil de charge | k6 v0.5x |
-| VUs (utilisateurs virtuels) | 30 (plateau) |
-| Durée par run | ~80 secondes |
-| URL cible | `https://192.168.122.100/` |
-| Profil | Ramp-up 20s / Plateau 40s / Ramp-down 20s |
-| Runs par scénario | 3 |
-| Sonde de disponibilité | curl `/healthz` toutes les 250 ms |
-
-### 6.2 Méthode d'injection de panne
-
-Pour chaque scénario de panne :
-1. k6 démarre → 20 s de montée en charge
-2. 38 s de charge stable (plateau à 30 VUs)
-3. **t=58s : injection de la panne** (arrêt nginx ou keepalived via Ansible)
-4. Panne maintenue 12 secondes
-5. Reprise du service
-6. k6 termine la descente
-
-```
-Temps (s):  0    20          58   70    80
-VUs:        0 →  10 → → → → 30 → 30 → → 0
-                              ↑    ↑
-                             panne reprise
-```
-
-### 6.3 Organisation des résultats — Dossiers horodatés
+Les scripts de panne et de rolling update modifient l’état des services. Ils exigent une confirmation interactive et ne doivent pas être lancés en parallèle. Les scénarios sont réservés au réseau isolé de test.
 
-Chaque session de test crée un dossier dédié :
+## 4.2 Contrôles de sécurité
 
-```
-results/sre/
-├── baseline-20261129T072155Z/        ← STAMP = date ISO UTC
-│   ├── baseline-run1.jsonl           ← données brutes k6 (JSON Lines)
-│   ├── baseline-run1-summary.json    ← résumé k6
-│   ├── baseline-run2.jsonl
-│   ├── probe.log                     ← sonde /healthz toutes 250ms
-│   ├── rapport.md                    ← rapport auto-généré
-│   └── graphs/
-│       ├── availability-comparison.svg
-│       ├── latency-comparison.svg
-│       ├── throughput-comparison.svg
-│       ├── availability.svg
-│       ├── p95-latency.svg
-│       ├── failed-requests.svg
-│       ├── availability-over-time.svg
-│       ├── p95-latency-over-time.svg
-│       └── failed-requests-over-time.svg
-```
+- Secrets de base de données et d’administration WordPress référencés via Ansible Vault ; aucune valeur secrète n’est reproduite ici.
+- Le formulaire d’upload est protégé par nonce, contrôle d’administration, limite de taille et liste blanche de types.
+- Le certificat TLS est auto-signé et la vérification TLS est tolérée uniquement pour l’origine VIP configurée par le plugin.
+- HAProxy ajoute `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options` et `Referrer-Policy` aux réponses HTTPS.
+- NFS et Redis sont configurés pour le réseau privé du lab ; Redis est lié à ses adresses d’écoute dédiées.
+- Le tableau de supervision est réservé aux utilisateurs disposant de `manage_options`.
 
----
+**Action de sécurité avant publication :** une valeur d’authentification VRRP est actuellement définie en clair dans les variables Ansible. Elle n’est pas reproduite dans ce rapport. Il faut la déplacer dans Vault et valider que le dépôt ne contient aucun secret en clair, conformément au sujet.
 
-## 7. Résultats et graphiques
+Autres durcissements recommandés : protéger ou filtrer le port de statistiques HAProxy `8404`, remplacer le certificat auto-signé par un certificat adapté au contexte de production, et réévaluer les règles réseau du data node.
 
-### 7.1 Tableau de synthèse global — Toutes sessions
+## 4.3 Répétabilité
 
-> Source : données brutes JSONL (priorité sur les summary JSON)
-> Disponibilité = (requêtes − échecs) / requêtes × 100
+Les templates, inventaires, playbooks et scripts sont versionnés sur la branche `feature/ha-optimisation`. Les fichiers `results/sre/<scenario>-<timestamp>/` conservent les résumés k6, journaux de panne et graphiques. Les résultats doivent rester associés à leur date et leur version de configuration.
 
-| Scénario | Runs | Total req. | Total ✗ | **Dispo moy.** | p95 médian | SLO ✓ |
-|---|:---:|---:|---:|---:|---:|:---:|
-| Baseline (Apache/mod_php) | 3 | 2 565 | 0 | **100,00 %** | 2 374 ms | ✅ |
-| HA état stable (Nginx+PHP-FPM) | 3 | 2 547 | 0 | **100,00 %** | 2 455 ms | ✅ |
-| Rolling update | 2 | 1 869 | 0 | **100,00 %** | 2 134 ms | ✅ |
-| **Panne lb1** (MASTER VRRP) | 3 | 2 614 | 4 | **99,85 %** | 2 783 ms | ✅ |
-| **Panne web1** (nginx) | 3 | 3 058 | 78 | **97,43 %** | 2 779 ms | ❌ |
-| **Panne lb2** (VIP forcée lb2) | 3 | 2 599 | 68 | **97,38 %** | 5 011 ms | ❌ |
-| **Panne web2** (nginx) | 3 | 2 862 | 76 | **97,34 %** | 2 915 ms | ❌ |
+Les anciennes mesures sous `results/` ou dans des sessions antérieures peuvent viser `192.168.56.0/24`. Elles ne doivent pas être mélangées aux sessions récentes du réseau `192.168.122.0/24`.
 
----
+<!-- PAGEBREAK -->
 
-### 7.2 Graphique — Disponibilité par scénario (médiane)
+# 5. Protocole de mesure
 
-![Disponibilité observée par scénario](../results/sre/graphs-final/availability-comparison.svg)
+## 5.1 Profil de charge
 
-![Disponibilité par run](../results/sre/graphs-final/availability.svg)
+Les campagnes SRE utilisent k6 avec 30 VU maximum et un profil nominal de 80 secondes : montée en charge, plateau puis descente. Trois exécutions sont réalisées par scénario de base et de panne. Le seuil de latence configuré est `p(95) < 2000 ms`, avec un seuil de taux d’échec HTTP inférieur à 1 %. Les scénarios de panne enregistrent des probes de la VIP à environ 250 ms et consignent les événements.
 
----
+Les tests sont exécutés depuis WSL vers la VIP ou vers la VM baseline. Le certificat étant auto-signé, les commandes de laboratoire acceptent explicitement le TLS du lab. La vérification n’est pas désactivée globalement dans le plugin.
 
-### 7.3 Graphique — p95 latence et débit par scénario (médiane)
+## 5.2 Scénarios réalisés
 
-![Comparaison latence p95](../results/sre/graphs-final/latency-comparison.svg)
+| Campagne | Configuration | Runs disponibles | Effet |
+|---|---|---:|---|
+| Baseline | Apache/mod_php seul, baseline active, HA arrêté | 3 | Charge sans redondance |
+| HA stable | Les cinq VM HA actives | 3 | Charge sans panne injectée |
+| Panne `web1` | Nginx arrêté pendant environ 12 s sous charge | 3 | Vérifie le maintien du trafic par `web2` |
+| Panne `web2` | Nginx arrêté pendant environ 12 s sous charge | 3 | Vérifie le maintien du trafic par `web1` |
+| Panne `lb1` | Keepalived arrêté sur le propriétaire initial de VIP | 3 | Bascule VRRP vers `lb2` |
+| Panne `lb2` | VIP déplacée sur `lb2`, Keepalived interrompu | 3 | Retour de VIP vers `lb1` |
+| Rolling update | Drain, déploiement Ansible limité, vérifications et remise en service | 1 réussi + 1 annulé | Mise à jour séquentielle sous charge |
 
-![Comparaison débit requêtes par seconde](../results/sre/graphs-final/throughput-comparison.svg)
+## 5.3 Calculs
 
-![Requêtes en échec par run](../results/sre/graphs-final/failed-requests.svg)
+Disponibilité observée pour une exécution :
 
-> ⚠️ La panne `lb2` affiche un p95 très élevé (5 s) car la reconvergence VRRP inverse (`lb2` → `lb1`) prend plus de temps que `lb1` → `lb2`.
+`(requêtes totales − requêtes en échec) / requêtes totales × 100`
 
----
+Le SLO de disponibilité du sujet est 99,9 %. La latence p95 est une métrique séparée : respecter 100 % de requêtes réussies ne signifie pas respecter un seuil de p95 à 2 secondes. Les runs sont courts et constituent des observations du laboratoire, pas une projection mensuelle.
 
-### 7.4 Détail run par run — Panne web1
+<!-- PAGEBREAK -->
 
-| Run | Requêtes | ✗ | Dispo | p95 | Heure panne | Heure reprise |
-|---|---:|---:|---:|---:|---|---|
-| Run 1 | 1 135 | 24 | 97,89 % | 2 264 ms | 08:31:30 | 08:31:52 |
-| Run 2 | 975 | 31 | 96,82 % | 2 779 ms | 08:32:51 | 08:33:12 |
-| Run 3 | 948 | 23 | 97,57 % | 3 092 ms | 08:34:13 | 08:34:34 |
+# 6. Résultats — baseline et fonctionnement HA
 
-**Analyse temporelle (time-series par tranches de 5s) :**
-```
-Secondes  Dispo locale
-0–55s   : 100,00 %  ← tout fonctionne
-55–60s  : 100,00 %  ← web1 vient de tomber, HAProxy n'a pas encore détecté
-60–65s  : ~58–78 %  ← HAProxy détecte et exclut web1 (délai 6s)
-65–70s  : 100,00 %  ← trafic sur web2 uniquement
-70–80s  : 100,00 %  ← web1 réintégré
-```
+Les valeurs ci-dessous proviennent des rapports k6 horodatés du 29/11/2026. La latence indiquée est la médiane des p95 des runs d’un scénario ; le débit est la médiane des rates `http_reqs` exportés par k6.
 
-![Disponibilité web1-failure par tranche de 5s](../results/sre/web1-failure-20261129T073023Z/graphs/availability-over-time.svg)
+| Scénario | Requêtes | Échecs | Disponibilité | p95 médian | Débit médian |
+|---|---:|---:|---:|---:|---:|
+| Baseline Apache/mod_php | 2 565 | 0 | 100,00 % | 2 374 ms | 10,85 req/s |
+| HA stable Nginx/PHP-FPM | 2 547 | 0 | 100,00 % | 2 455 ms | 9,77 req/s |
 
----
+![Comparaison des p95 de latence par scénario](figures/p95-scenarios.png)
 
-### 7.5 Détail run par run — Panne lb1
+Le p95 HA est environ 3,4 % plus élevé que celui de la baseline. Le débit médian k6 est environ 9,9 % plus faible sur ces runs. Tous les runs des deux campagnes dépassent le seuil p95 de 2 000 ms, même si aucun échec HTTP n’a été comptabilisé.
 
-| Run | Requêtes | ✗ | Dispo | p95 | Heure panne | Heure reprise |
-|---|---:|---:|---:|---:|---|---|
-| Run 1 | 782 | 2 | 99,74 % | 3 038 ms | 08:35:55 | 08:36:16 |
-| Run 2 | 850 | 1 | 99,88 % | 2 783 ms | 08:37:40 | 08:37:59 |
-| Run 3 | 982 | 1 | 99,90 % | 2 652 ms | 08:39:23 | 08:39:43 |
+Ces résultats ne démontrent pas un gain de performance de Nginx/PHP-FPM dans cet environnement. Les exécutions sont courtes, la charge de l’hôte VMware varie et les mesures baseline/HA ne constituent pas une expérience contrôlée avec plusieurs répétitions équilibrées et des ressources isolées. La conclusion honnête est que l’objectif de comparaison a été exécuté, mais le gain n’est pas établi ; il faut refaire une campagne contrôlée avant toute revendication d’amélioration.
 
-**Analyse :** Seulement 1 à 2 erreurs par run. VRRP bascule lb2 en ~4s. L'instant de bascule génère 1-2 connexions perdues maximum.
+**Sources :** `baseline-20261129T072155Z` et `ha-steady-20261129T072600Z`.
 
-![Disponibilité lb1-failure par tranche de 5s](../results/sre/lb1-failure-20261129T073437Z/graphs/availability-over-time.svg)
+<!-- PAGEBREAK -->
 
----
+# 7. Résultats — pannes et mise à jour progressive
 
-### 7.6 Détail run par run — Panne lb2
+| Scénario | Requêtes | Échecs | Disponibilité observée | p95 médian | SLO 99,9 % |
+|---|---:|---:|---:|---:|:---:|
+| Fonctionnement HA stable | 2 547 | 0 | 100,00 % | 2 455 ms | Atteint |
+| Panne `web1` | 3 058 | 78 | 97,45 % | 2 779 ms | Non atteint |
+| Panne `web2` | 2 862 | 76 | 97,34 % | 2 915 ms | Non atteint |
+| Panne `lb1` | 2 614 | 4 | 99,85 % | 2 783 ms | Non atteint |
+| Panne `lb2` | 2 599 | 68 | 97,38 % | 5 012 ms | Non atteint |
+| Rolling update réussi | 941 | 0 | 100,00 % | 2 112 ms | Atteint sur ce run |
 
-| Run | Requêtes | ✗ | Dispo | p95 | Heure panne | Heure reprise |
-|---|---:|---:|---:|---:|---|---|
-| Run 1 | 825 | 17 | 97,94 % | 5 993 ms | 08:44:22 | 08:44:53 |
-| Run 2 | 815 | 26 | 96,81 % | 5 011 ms | 08:46:14 | 08:46:38 |
-| Run 3 | 959 | 25 | 97,39 % | 2 662 ms | 08:47:59 | 08:48:21 |
+![Disponibilité observée, cible 99,9 %](figures/disponibilite-scenarios.png)
 
-**Analyse :** La VIP était sur lb2 (priorité 100). Lors de la reprise, lb1 (priorité 150) doit reprendre la VIP via preemption VRRP — délai plus long + p95 très élevé.
+Les deux pannes web provoquent des erreurs malgré le retrait automatique du serveur défaillant. La panne de `lb1` s’approche de la cible mais manque 99,9 % sur l’agrégat des trois runs. La panne `lb2` est la plus pénalisante et présente le p95 médian le plus élevé.
 
-![Disponibilité lb2-failure par tranche de 5s](../results/sre/lb2-failure-20261129T074314Z/graphs/availability-over-time.svg)
+Le journal `rolling-update-20261129T064254Z.log` documente une première tentative annulée : les connexions n’ont pas été drainées en 60 secondes et aucun déploiement n’a commencé. Le run suivant (`rolling-update-20261129T064956Z.log`) a drainé puis déployé `web1` et `web2`, contrôlé `/healthz`, NFS, MariaDB et Redis, et remis les deux nœuds en service. Le résumé k6 de ce run compte 941 requêtes sans échec. Son p95 de 2 112 ms dépasse cependant le seuil de latence de 2 secondes.
 
----
+**Sources :** dossiers de campagne `web1-failure-20261129T073023Z`, `web2-failure-20261129T074905Z`, `lb1-failure-20261129T073437Z`, `lb2-failure-20261129T074314Z` et rolling update cités ci-dessus.
 
-### 7.7 Détail run par run — Panne web2
+<!-- PAGEBREAK -->
 
-| Run | Requêtes | ✗ | Dispo | p95 | Heure panne | Heure reprise |
-|---|---:|---:|---:|---:|---|---|
-| Run 1 | 1 127 | 34 | 96,98 % | 2 915 ms | 08:50:15 | 08:50:35 |
-| Run 2 | 798 | 13 | 98,37 % | 3 369 ms | 08:51:34 | 08:52:01 |
-| Run 3 | 937 | 29 | 96,91 % | 2 841 ms | 08:53:00 | 08:53:21 |
+# 8. Analyse des écarts et recommandations
 
-Résultats similaires à panne web1 — le comportement est symétrique.
+## 8.1 Disponibilité
 
-![Disponibilité web2-failure par tranche de 5s](../results/sre/web2-failure-20261129T074905Z/graphs/availability-over-time.svg)
+Les mesures montrent une disponibilité parfaite pendant les campagnes baseline et HA stable, mais elles ne valident pas le SLO en cas de panne. La disponibilité agrégée de `lb1` est d’environ 99,85 %, inférieure à 99,9 % ; le considérer conforme serait une erreur d’arrondi ou de seuil. Les campagnes web et `lb2` sont nettement sous la cible.
 
----
+Les checks HAProxy ont été accélérés avant les campagnes récentes (500 ms, `fastinter` 200 ms, `fall 2`). Les résultats de panne restent sous la cible ; l’ancienne explication du délai de détection à six secondes ne doit donc plus être présentée comme cause racine des mesures actuelles. Les journaux enregistrent événements et probes, mais l’analyse disponible ne sépare pas suffisamment le délai de détection, la reconvergence VRRP, les connexions TCP en vol et la reprise applicative. La cause précise des erreurs résiduelles est **à instrumenter**, pas à affirmer.
 
-### 7.8 Rolling update — Résultats
+## 8.2 Priorités
 
-| Run | Requêtes | ✗ | Dispo | p95 | Résultat |
-|---|---:|---:|---:|---:|---|
-| Run 1 | 928 | 0 | 100,00 % | 2 156 ms | ✅ Zéro erreur |
-| Run 2 | 941 | 0 | 100,00 % | 2 112 ms | ✅ Zéro erreur |
+1. **Secret VRRP :** déplacer le secret en clair vers Ansible Vault, vérifier les fichiers suivis par Git, puis renouveler la valeur si le dépôt a été partagé.
+2. **Mesure de bascule :** synchroniser les horloges, horodater panne/détection/VIP/retour, rapprocher les probes de 250 ms des logs HAProxy et Keepalived, et répéter les campagnes après stabilisation.
+3. **Baseline contrôlée :** mêmes ressources, même état de cache, charge identique, ordre alterné, au moins cinq runs, collecte CPU/RAM et rapport des seuils p95.
+4. **Rolling update :** analyser pourquoi les connexions restent actives après 60 s, ajuster le drainage si justifié, puis répéter plusieurs déploiements sans erreurs ni dépassement de p95.
+5. **Stockage NFS :** exécuter et archiver `scripts/sre/60-check-nfs.sh`, qui vérifie l’écriture par `web1` et la lecture du même fichier par `web2`.
+6. **TLS :** vérifier l’état du timer systemd sur les deux LB et envisager un certificat identique géré de façon cohérente pour éviter un changement d’empreinte lors du failover.
+7. **Résilience data :** pour dépasser le cadre pédagogique, ajouter une stratégie de sauvegarde et de reprise pour MariaDB, Redis et NFS ; la VM unique demeure le SPOF majeur.
+8. **Stats HAProxy :** restreindre `:8404` au réseau d’administration ou activer une authentification avant un environnement moins isolé.
 
-**La mise à jour sans interruption est parfaitement opérationnelle.**
+## 8.3 Limites
 
----
+Les VM partagent un seul hôte physique et disposent chacune d’un vCPU. Les résultats sont sensibles à la mémoire disponible et à la contention locale. Le certificat est auto-signé. Les tests ne durent qu’environ 80 secondes. Le SLO de 99,9 % ne peut pas être validé sur ces seules fenêtres de mesure.
 
-## 8. Analyse des résultats
+<!-- PAGEBREAK -->
 
-### 8.1 Cause racine des échecs — délai HAProxy
+# 9. Conclusion et livrables
 
-Le problème central qui explique toutes les pannes web à ~97 % est le suivant :
+Le binôme a construit une architecture à deux niveaux de redondance : deux serveurs web derrière deux load balancers et une VIP. Redis permet de conserver la session pendant le changement de nœud web ; NFS fournit un chemin de fichiers commun. Les playbooks et scripts rendent le laboratoire reproductible, et le tableau WordPress fournit des contrôles fonctionnels ainsi qu’un catalogue de test CRUD, des sondes Redis/NFS et un upload partagé.
 
-```
-Configuration actuelle :
-server web1 ... check inter 2s fall 3 rise 2
-                       ↑            ↑
-               check toutes 2s  3 échecs avant exclusion
-               → 6 secondes avant d'exclure web1
-```
+Le projet couvre les principaux objectifs techniques du sujet et les simulations ont produit des mesures réelles. Il ne faut toutefois pas présenter le SLO comme atteint dans tous les scénarios : les pannes web, les deux scénarios LB (dont `lb1` à 99,85 %) échouent à la cible. De même, les résultats baseline/HA ne prouvent pas un gain de performance et tous les p95 dépassent 2 secondes. Le rolling update est démontré sur un run complet, avec un premier échec de drainage conservé dans les résultats.
 
-**Chronologie détaillée d'une panne web1 :**
+Le travail restant avant la remise finale porte surtout sur la sécurité du dépôt (secret VRRP), la collecte de preuves croisées NFS/TLS et l’explication rigoureuse des interruptions. Cette présentation des limites renforce la qualité de l’analyse : les observations mesurées sont distinguées des objectifs et des hypothèses.
 
-```
-t=0s   : web1 nginx arrêté
-t=0–2s : HAProxy envoie encore des requêtes vers web1 (prochain check dans ≤2s)
-t=2s   : 1er check échoue (web1 DOWN) → fall=1/3
-t=4s   : 2e check échoue → fall=2/3
-t=6s   : 3e check échoue → fall=3/3 → web1 exclu du pool
-t=6s+  : toutes les requêtes vont vers web2 ✅
+## Livrables présents
 
-Erreurs pendant t=0 à t=6s :
-  - Connexions en cours vers web1 → RST TCP → erreur client
-  - Nouvelles requêtes routées vers web1 → connexion refusée → erreur
-  - Total : ~24 à 34 erreurs (selon le nombre de VUs actifs)
-```
+- Vagrantfile, inventaires, playbooks, rôles et templates Ansible versionnés.
+- Scripts de précontrôle, benchmark, panne, analyse, rolling update et vérification NFS.
+- Plugin de supervision WordPress et pages de démonstration HA.
+- Résumés k6, journaux horodatés, tableaux et graphiques dans `results/`.
+- Présent rapport en Markdown et en document Word.
 
-**Avec 30 VUs actifs ≈ 15 req/s × 6 s = 90 requêtes envoyées vers web1 mort**
-En pratique : ~25 erreurs (les connexions TCP en cours mettent du temps à échouer).
+## Déclaration d’assistance IA
 
-### 8.2 Asymétrie lb1 vs lb2
+OpenAI Codex a été utilisé pour analyser le dépôt et le sujet, comparer les résultats enregistrés aux critères, structurer et rédiger ce rapport, et préparer sa version Word. Le binôme doit relire les chiffres, confirmer les preuves opérationnelles, vérifier les configurations et être en mesure d’expliquer chaque choix lors de la soutenance.
 
-| | Panne lb1 (MASTER→lb2) | Panne lb2 (BACKUP forcé MASTER→lb1) |
-|---|---|---|
-| Dispo moyenne | 99,85 % ✅ | 97,38 % ❌ |
-| p95 médian | 2 783 ms | 5 011 ms |
-| Erreurs/run | ~1,3 | ~22,7 |
-| Délai bascule | ~4-5 s (lb2 BACKUP prêt) | ~8-10 s (preemption lb1 + reconvergence ARP) |
+<!-- PAGEBREAK -->
 
-**Explication :** lb2 est en permanence en état BACKUP, prêt à prendre la VIP instantanément. Mais lb1 (MASTER originel, priorité 150) doit **forcer la reprise** via preemption VRRP : il attend d'avoir la priorité la plus haute, envoie ses annonces, et lb2 cède la VIP. Ce processus prend 2× plus longtemps.
+# Annexe — Commandes de reproduction
 
-### 8.3 Point de défaillance unique — VM `data`
-
-```
-Si data tombe :
-  - MariaDB inaccessible → WordPress plante → HTTP 500 sur toutes les requêtes
-  - Redis inaccessible → sessions PHP perdues → déconnexions utilisateurs
-  - NFS inaccessible → uploads inaccessibles → PHP-FPM peut se bloquer
-
-Résultat : disponibilité = 0 % tant que data est arrêtée
-```
-
-Ce scénario n'a pas été simulé (trop destructif dans le lab), mais c'est le **risque le plus élevé** de l'architecture.
-
----
-
-## 9. Comparaison avant / après
-
-### 9.1 Architecture comparée
-
-| Aspect | Avant (Baseline) | Après (HA) |
-|---|---|---|
-| Serveur web | Apache/mod_php | Nginx + PHP-FPM |
-| Nombre de serveurs web | 1 | 2 (web1 + web2) |
-| Équilibrage de charge | Aucun | HAProxy (round-robin) |
-| Redondance LB | Aucune | 2 LB + VRRP |
-| Adresse d'entrée | `http://192.168.122.10` | `https://192.168.122.100` (VIP) |
-| TLS | Non | Oui (HAProxy terminaison) |
-| Sessions PHP | Locales (fichiers) | Redis partagé |
-| Uploads fichiers | Locaux | NFS partagé |
-| Panne serveur web | Service arrêté | Bascule automatique |
-| Panne LB | Service arrêté | Bascule VRRP automatique |
-| Mise à jour | Interruption requise | Rolling update sans coupure |
-| Monitoring | Aucun | HAProxy stats :8404 |
-
-### 9.2 Performance comparée
-
-| Métrique | Baseline (Apache) | HA état stable (Nginx) | Évolution |
-|---|---|---|---|
-| Disponibilité | 100,00 % | 100,00 % | = |
-| p95 latence | 2 374 ms | 2 455 ms | +3,4 % |
-| Débit (rps) | ~10,8 | ~12,7 | +17,6 % |
-| Résistance aux pannes | Nulle | Partielle | ⬆️⬆️ |
-
-> **Note :** La latence p95 est légèrement supérieure en mode HA car les requêtes passent par HAProxy (couche supplémentaire + terminaison TLS) et le réseau inter-VMs. En production avec du vrai trafic et des serveurs plus puissants, Nginx + PHP-FPM est significativement plus rapide qu'Apache/mod_php.
-
-### 9.3 Disponibilité — Comparaison des scénarios de panne
-
-| Scénario | Baseline | HA | SLO 99,9 % |
-|---|---|---|---|
-| Aucune panne | 100 % | 100 % | ✅ |
-| Panne serveur web | **0 %** | 97,43 % | ❌ (mieux qu'avant) |
-| Panne équilibreur | Sans objet | 99,85 % | ✅ |
-| Mise à jour | **0 %** (interruption) | 100 % | ✅ |
-
-Même si 97,43 % ne respecte pas le SLO, c'est **infiniment mieux que 0 %** (arrêt total) qu'on aurait avec l'architecture baseline.
-
----
-
-## 10. Mise à jour sans interruption
-
-### 10.1 Procédure détaillée
+À exécuter depuis WSL2, à la racine du dépôt, avec les clés SSH et le fichier Vault déjà configurés localement. Ne jamais afficher ni copier leur contenu dans le rapport.
 
 ```bash
-# Pour chaque nœud (web1, puis web2) :
+# Précontrôles de l'inventaire, des VM, de la VIP et d'HAProxy
+bash scripts/sre/00-prechecks.sh
 
-1. DRAIN via HAProxy runtime API :
-   printf 'set server wordpress_web/web1 state drain\n' \
-       | socat stdio /run/haproxy/admin.sock
-   # web1 n'accepte plus de nouvelles connexions
-   # Les connexions existantes se terminent normalement
+# Vérification NFS inter-nœuds (crée puis supprime un fichier temporaire)
+bash scripts/sre/60-check-nfs.sh
 
-2. ATTENTE que toutes les connexions soient terminées :
-   # Vérification du compteur scur (sessions courantes)
-   printf 'show stat\n' | socat stdio /run/haproxy/admin.sock \
-       | awk -F, '$1=="wordpress_web" && $2=="web1" {print $5}'
-   # Boucle jusqu'à scur=0 (max 60s)
+# Campagnes de charge et de panne (chaque script demande confirmation)
+bash scripts/sre/10-benchmark-baseline.sh
+bash scripts/sre/11-benchmark-ha.sh
+bash scripts/sre/20-panne-web1.sh
+bash scripts/sre/23-panne-web2.sh
+bash scripts/sre/21-panne-lb1.sh
+bash scripts/sre/22-panne-lb2.sh
+bash scripts/sre/30-rolling-update.sh
 
-3. DÉPLOIEMENT Ansible :
-   ansible-playbook -i ansible/inventory-vmware.ini ansible/site.yml \
-       --limit web1
-   # web2 continue de servir 100% du trafic
-
-4. VÉRIFICATION :
-   ansible web1 -m shell -a '
-     curl -fsS http://127.0.0.1/healthz
-     mountpoint -q /var/www/html/wp-content/uploads
-     bash -c "</dev/tcp/192.168.122.30/3306"
-     bash -c "</dev/tcp/192.168.122.30/6379"'
-
-5. READY :
-   printf 'set server wordpress_web/web1 state ready\n' \
-       | socat stdio /run/haproxy/admin.sock
-
-6. VÉRIFICATION SESSION REDIS :
-   # Deux requêtes avec le même cookie → le compteur de hits doit croître
-   curl -c /tmp/jar -b /tmp/jar https://192.168.122.100/info.php
+# Génération des indicateurs et graphiques depuis les résultats conservés
+python3 scripts/sre/40-analyse.py --input results/sre --output results/sre/graphs
 ```
 
-### 10.2 Résultat
-
-**0 erreur** pendant les 2 runs de rolling update. La persistance des sessions Redis est vérifiée automatiquement après chaque nœud mis à jour.
-
----
-
-## 11. Sécurité
-
-### 11.1 TLS / HTTPS
-
-- Tout le trafic client est chiffré via TLS (HAProxy terminaison)
-- Redirection automatique HTTP→HTTPS (code 301)
-- Certificat auto-signé (acceptable en lab)
-- Protocoles supportés : HTTP/2 et HTTP/1.1 (`alpn h2,http/1.1`)
-
-### 11.2 En-têtes HTTP de sécurité
-
-| En-tête | Valeur | Protection contre |
-|---|---|---|
-| `Strict-Transport-Security` | `max-age=86400` | Downgrade HTTPS→HTTP |
-| `X-Content-Type-Options` | `nosniff` | MIME-type confusion attacks |
-| `X-Frame-Options` | `SAMEORIGIN` | Clickjacking |
-| `Referrer-Policy` | `strict-origin-when-cross-origin` | Fuite d'informations via Referer |
-
-### 11.3 Principe du moindre privilège
-
-- MariaDB : utilisateur `wp` avec accès limité à la base `wordpress` uniquement
-- Redis : bind sur l'IP privée du lab uniquement (`192.168.122.30`)
-- NFS : export limité au subnet du lab (`192.168.122.0/24`)
-- HAProxy : chroot dans `/var/lib/haproxy`, utilisateur dédié
-- Secrets : mots de passe chiffrés avec **Ansible Vault** (AES-256)
-
-### 11.4 Sécurité Nginx
-
-```nginx
-# Interdit l'exécution PHP dans le répertoire uploads
-location ~* /(?:uploads|files)/.*\.php$ {
-    deny all;    # protège contre l'upload de backdoors PHP
-}
-
-# Cache les fichiers .htaccess
-location ~ /\.ht {
-    deny all;
-}
-```
-
----
-
-## 12. Limites du système
-
-### 12.1 Limite critique — VM `data` (SPOF)
-
-**La plus importante.** MariaDB, Redis et NFS tournent sur une seule VM sans redondance.
-
-```
-data tombe → 100% des requêtes échouent
-           → Aucun mécanisme de failover automatique
-           → Intervention manuelle requise
-```
-
-**Solution (hors scope du projet) :**
-- MariaDB → Galera Cluster (réplication multi-maître synchrone)
-- Redis → Redis Sentinel (détection de panne + élection automatique)
-- NFS → GlusterFS répliqué entre 2 nœuds
-
-### 12.2 Délai de détection HAProxy
-
-Avec `inter 2s fall 3` : délai de **6 secondes** avant d'exclure un serveur web tombé.
-
-Impact : 23–34 erreurs par incident → disponibilité ~97,4 %.
-
-**Correction recommandée :**
-```
-# haproxy.cfg — avant
-server web1 ... check inter 2s fall 3 rise 2
-
-# haproxy.cfg — après
-server web1 ... check inter 500ms fastinter 200ms fall 2 rise 2
-# + option redispatch (retenter sur web2 les connexions abandonnées)
-```
-
-Délai réduit de **6 s → 0,7 s** → ~2 erreurs au lieu de ~26 par incident → ~99,97 %.
-
-### 12.3 Asymétrie VRRP
-
-lb1 (priorité 150) et lb2 (priorité 100) ne sont pas symétriques. La panne du nœud BACKUP provoque une reconvergence plus lente.
-
-**Solution :** Utiliser la même priorité sur les deux LB + `nopreempt` + bascule explicite.
-
-### 12.4 Limites du lab
-
-| Contrainte | Cause | Contournement |
-|---|---|---|
-| VMs avec 1 vCPU | Ressources limitées du PC hôte | Augmenter en production |
-| p95 parfois > 2s | VM saturée sous 30 VUs | Plus de vCPU/RAM |
-| Hyperviseur unique | Un seul PC physique | Redondance DC en production |
-| Certificat auto-signé | Pas de domaine public | Let's Encrypt en production |
-| Réseau virtuel seul | VMware Desktop | Réseau physique en production |
-| Tests courts (~80s) | Contrainte de temps | Tests plus longs pour SLA mensuel |
-
-### 12.5 Représentativité des tests
-
-Les tests k6 de ~80 secondes ne permettent pas de calculer un SLA mensuel. Ils mesurent la disponibilité **pendant l'événement simulé**. Un SLA 99,9 % mensuel nécessiterait des tests de plusieurs heures ou jours avec de vrais incidents.
-
----
-
-## 13. Recommandations
-
-### 13.1 Corrections à court terme (sans changement d'infrastructure)
-
-**P1 — Réduire le délai HAProxy (30 min de travail)**
-```diff
-# ansible/roles/load_balancer/templates/haproxy.cfg.j2
-defaults:
-+   option redispatch
-+   option abortonclose
--   retries 3
-+   retries 1
-
-backend wordpress_web:
--   server web1 ... check inter 2s fall 3 rise 2
--   server web2 ... check inter 2s fall 3 rise 2
-+   server web1 ... check inter 500ms fastinter 200ms fall 2 rise 2
-+   server web2 ... check inter 500ms fastinter 200ms fall 2 rise 2
-```
-
-Impact estimé : disponibilité panne web **97,4 % → ~99,9 %**
-
-**P2 — Réduire le délai VRRP (30 min)**
-```diff
-vrrp_instance VI_1:
--   advert_int 1
-+   advert_int 0.5
-```
-
-**P3 — Healthcheck `/healthz` plus complet (1h)**
-
-Actuellement, `/healthz` retourne `200 "ok"` si Nginx répond. Il devrait aussi vérifier MariaDB et Redis.
-
-### 13.2 Améliorations à moyen terme (changement d'infrastructure)
-
-**Redondance de la couche données :**
-- MariaDB → Galera Cluster sur `data` + `data2`
-- Redis → Redis Sentinel sur 2 nœuds
-- NFS → GlusterFS répliqué
-
-**Monitoring :**
-- Prometheus + Grafana pour la visualisation temps réel
-- Alertes sur panne de backend, latence p95 anormale, saturation
-
-### 13.3 Pour aller plus loin (bonus du sujet)
-
-> *"Remplacer HAProxy par Traefik et comparer les deux approches."*
-
-**Traefik** est un reverse proxy moderne avec :
-- Découverte de services dynamique (Consul, Kubernetes, Docker)
-- Interface dashboard native
-- Intégration Let's Encrypt automatique
-- Configuration via fichiers ou API
-
-Comparaison HAProxy vs Traefik :
-
-| Critère | HAProxy | Traefik |
-|---|---|---|
-| Performance brute | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| Configuration statique | ✅ Mature | ✅ Possible |
-| Config dynamique | Via API socket | ✅ Native |
-| Let's Encrypt intégré | ❌ Manuel | ✅ Automatique |
-| Dashboard | Stats basique | ✅ Rich UI |
-| Communauté | Très grande | Grande |
-| Cas d'usage idéal | LB haute perf | Microservices / Docker / K8s |
-
----
-
-## 14. Usage de l'intelligence artificielle
-
-Conformément au règlement des mini-projets (page 2 du sujet) :
-> *"L'usage d'assistants IA est autorisé s'il est déclaré dans le rapport ; la soutenance vérifie la compréhension."*
-
-### 14.1 Outils IA utilisés
-
-| Outil | Usage |
-|---|---|
-| **Antigravity (Google DeepMind)** | Assistance principale tout au long du projet |
-
-### 14.2 Ce que l'IA a produit
-
-| Tâche | Rôle de l'IA |
-|---|---|
-| Analyse du projet et identification des problèmes de disponibilité | Lecture du code, analyse des résultats, rapport |
-| Réécriture des scripts SRE (`lib.sh`, scripts de panne) | Génération du code Bash |
-| Création de `22-panne-lb2.sh` et `23-panne-web2.sh` | Scripts entièrement nouveaux |
-| Script d'analyse Python `40-analyse.py` | Intégration du code SVG fourni par l'étudiant |
-| Ce rapport technique | Rédaction structurée basée sur les données réelles |
-
-### 14.3 Ce que l'IA n'a pas fait
-
-| Tâche | Fait par |
-|---|---|
-| Conception de l'architecture initiale | Étudiant |
-| Écriture des playbooks Ansible | Étudiant |
-| Exécution réelle des tests (commandes dans WSL) | Étudiant |
-| Collecte des données de mesure | Étudiant (machines réelles) |
-| Compréhension et vérification de chaque configuration | Étudiant |
-| Choix des technologies (Nginx, HAProxy, Redis, NFS) | Étudiant |
-
-### 14.4 Reproductibilité
-
-**Toutes les affirmations de ce rapport sont basées sur des données réelles**, mesurées sur les VMs du lab et stockées dans `results/sre/*/`. Le rapport peut être entièrement reproduit en relançant les scripts SRE fournis dans le dépôt.
-
----
-
-## 15. Conclusion
-
-### 15.1 Résumé des réalisations
-
-Ce projet a réalisé avec succès la migration d'un serveur web unique vers une architecture haute disponibilité complète :
-
-| Réalisation | Statut |
-|---|---|
-| Migration Apache/mod_php → Nginx + PHP-FPM | ✅ Opérationnel |
-| HAProxy + Keepalived VRRP avec VIP | ✅ Opérationnel |
-| Sessions PHP partagées via Redis | ✅ Opérationnel |
-| Uploads WordPress partagés via NFS | ✅ Opérationnel |
-| Terminaison TLS avec renouvellement automatique | ✅ Opérationnel |
-| Rolling update sans interruption (100 % dispo) | ✅ Démontré |
-| Tests de charge et de panne mesurés (7 scénarios) | ✅ Réalisés |
-| Panne équilibreur lb1 : **99,85 %** | ✅ SLO respecté |
-| Panne serveur web : **97,43 %** | ❌ SLO non atteint |
-| Cause identifiée et correction documentée | ✅ |
-
-### 15.2 Verdict SLO
-
-| Scénario | Résultat | SLO 99,9 % |
-|---|---|---|
-| Fonctionnement normal | **100,00 %** | ✅ |
-| Mise à jour | **100,00 %** | ✅ |
-| Panne équilibreur principal (lb1) | **99,85 %** | ✅ |
-| Panne serveur web | **97,43 %** | ❌ — délai HAProxy 6s |
-| Panne équilibreur secondaire (lb2) | **97,38 %** | ❌ — reconvergence VRRP lente |
-
-### 15.3 Valeur ajoutée de l'architecture HA
-
-Même sans atteindre 99,9 % dans tous les scénarios, l'architecture HA apporte une amélioration **fondamentale** par rapport au serveur unique :
-
-- Avant : panne d'un composant → **0 % de disponibilité** (arrêt total)
-- Après : panne d'un composant → **97–99,85 %** (service dégradé mais fonctionnel)
-
-Cette différence représente, pour un site e-commerce, la différence entre **perdre toutes les ventes** et n'en perdre que quelques-unes pendant quelques secondes.
-
-### 15.4 Leçon principale
-
-> L'architecture HA est opérationnelle. La limitation de disponibilité est entièrement due à un **paramètre de configuration** (`inter 2s fall 3`) qui peut être corrigé en 15 minutes. Ce résultat honnête démontre la maîtrise du système : non seulement l'infrastructure a été construite et testée, mais ses limites ont été précisément identifiées, mesurées et expliquées.
-
----
-
-*Rapport généré le 29 novembre 2026 *
-
+**Références :** fiche `MiniProjet_04_Web_HauteDisponibilite.pdf`; playbooks et templates sous `ansible/`; protocoles sous `docs/sre/README.md`; mesures archivées sous `results/sre/`.
