@@ -9,4 +9,5 @@ __pycache__/
 *.py[cod]
 results/archive/
 results/sre/*.jsonl
+results/sre/**/*.jsonl
 scripts/sre/archive/
