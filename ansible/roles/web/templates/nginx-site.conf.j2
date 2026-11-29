@@ -7,8 +7,9 @@ server {
 
     location = /healthz {
         access_log off;
-        default_type text/plain;
-        return 200 "ok\n";
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/healthz.php;
+        fastcgi_pass unix:{{ php_fpm_socket }};
     }
 
     location / {
