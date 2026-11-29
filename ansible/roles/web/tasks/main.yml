@@ -81,6 +81,33 @@
     group: www-data
     mode: "0644"
 
+- name: Deploy the full /healthz PHP endpoint
+  ansible.builtin.template:
+    src: healthz.php.j2
+    dest: /var/www/html/healthz.php
+    owner: root
+    group: www-data
+    mode: "0640"
+  no_log: true
+
+- name: Deploy the HA demo portal pages
+  ansible.builtin.copy:
+    src: ha-demo/
+    dest: /var/www/html/ha-demo/
+    owner: www-data
+    group: www-data
+    mode: "0644"
+    directory_mode: "0755"
+
+- name: Deploy the HA demo portal configuration
+  ansible.builtin.template:
+    src: ha-demo-config.php.j2
+    dest: /var/www/html/ha-demo/config.php
+    owner: root
+    group: www-data
+    mode: "0640"
+  no_log: true
+
 - name: Ensure WordPress core files are owned by the web service
   ansible.builtin.file:
     path: /var/www/html

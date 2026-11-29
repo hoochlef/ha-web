@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:22px;font-weight:700;fill:#0f172a}.subtitle{font-size:13px;fill:#64748b}.axis{font-size:13px;fill:#475569}.value{font-size:15px;font-weight:700}.note{font-size:12px;fill:#94a3b8}.slo{font-size:12px;fill:#dc2626;font-weight:600}</style>
+<text class="title" x="110" y="42">p95 latence par tranche de 5 s</text>
+<text class="subtitle" x="110" y="62">SLO : 99.9% — Projet 04 CCDAD · ISET Sousse</text>
+<rect x="110" y="115" width="900" height="310" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+<line x1="110" y1="425.0" x2="1010" y2="425.0" stroke="#94a3b8" stroke-dasharray=""/>
+<text class="axis" x="102" y="429.0" text-anchor="end">0ms</text>
+<line x1="110" y1="373.3" x2="1010" y2="373.3" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="377.3" text-anchor="end">1503ms</text>
+<line x1="110" y1="321.7" x2="1010" y2="321.7" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="325.7" text-anchor="end">3007ms</text>
+<line x1="110" y1="270.0" x2="1010" y2="270.0" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="274.0" text-anchor="end">4510ms</text>
+<line x1="110" y1="218.3" x2="1010" y2="218.3" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="222.3" text-anchor="end">6013ms</text>
+<line x1="110" y1="166.7" x2="1010" y2="166.7" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="170.7" text-anchor="end">7517ms</text>
+<line x1="110" y1="115.0" x2="1010" y2="115.0" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="119.0" text-anchor="end">9020ms</text>
+<defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="111.1" y="414.3" width="18" height="10.7" rx="4" fill="url(#g0)"/>
+<text class="value" x="120.1" y="406.3" text-anchor="middle" fill="#64748b">310ms</text>
+<text class="axis" x="120.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="120.1" y="465" text-anchor="middle" font-size="11">38 req · 0 ✗</text>
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="130.2" y="411.4" width="18" height="13.6" rx="4" fill="url(#g1)"/>
+<text class="value" x="139.2" y="403.4" text-anchor="middle" fill="#64748b">395ms</text>
+<text class="axis" x="139.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="139.2" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="149.4" y="401.6" width="18" height="23.4" rx="4" fill="url(#g2)"/>
+<text class="value" x="158.4" y="393.6" text-anchor="middle" fill="#64748b">682ms</text>
+<text class="axis" x="158.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="158.4" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="168.5" y="383.6" width="18" height="41.4" rx="4" fill="url(#g3)"/>
+<text class="value" x="177.5" y="375.6" text-anchor="middle" fill="#64748b">1205ms</text>
+<text class="axis" x="177.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="177.5" y="465" text-anchor="middle" font-size="11">42 req · 0 ✗</text>
+<defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="187.6" y="377.6" width="18" height="47.4" rx="4" fill="url(#g4)"/>
+<text class="value" x="196.6" y="369.6" text-anchor="middle" fill="#64748b">1378ms</text>
+<text class="axis" x="196.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="196.6" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="206.8" y="382.7" width="18" height="42.3" rx="4" fill="url(#g5)"/>
+<text class="value" x="215.8" y="374.7" text-anchor="middle" fill="#64748b">1231ms</text>
+<text class="axis" x="215.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="215.8" y="465" text-anchor="middle" font-size="11">64 req · 0 ✗</text>
+<defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="225.9" y="373.5" width="18" height="51.5" rx="4" fill="url(#g6)"/>
+<text class="value" x="234.9" y="365.5" text-anchor="middle" fill="#64748b">1498ms</text>
+<text class="axis" x="234.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="234.9" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="245.0" y="364.5" width="18" height="60.5" rx="4" fill="url(#g7)"/>
+<text class="value" x="254.0" y="356.5" text-anchor="middle" fill="#64748b">1760ms</text>
+<text class="axis" x="254.0" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="254.0" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="264.1" y="348.3" width="18" height="76.7" rx="4" fill="url(#g8)"/>
+<text class="value" x="273.1" y="340.3" text-anchor="middle" fill="#64748b">2231ms</text>
+<text class="axis" x="273.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="273.1" y="465" text-anchor="middle" font-size="11">71 req · 0 ✗</text>
+<defs><linearGradient id="g9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="283.2" y="345.8" width="18" height="79.2" rx="4" fill="url(#g9)"/>
+<text class="value" x="292.2" y="337.8" text-anchor="middle" fill="#64748b">2303ms</text>
+<text class="axis" x="292.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="292.2" y="465" text-anchor="middle" font-size="11">62 req · 0 ✗</text>
+<defs><linearGradient id="g10" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="302.4" y="312.3" width="18" height="112.7" rx="4" fill="url(#g10)"/>
+<text class="value" x="311.4" y="304.3" text-anchor="middle" fill="#64748b">3280ms</text>
+<text class="axis" x="311.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="311.4" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g11" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="321.5" y="338.7" width="18" height="86.3" rx="4" fill="url(#g11)"/>
+<text class="value" x="330.5" y="330.7" text-anchor="middle" fill="#64748b">2511ms</text>
+<text class="axis" x="330.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="330.5" y="465" text-anchor="middle" font-size="11">77 req · 0 ✗</text>
+<defs><linearGradient id="g12" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="340.6" y="367.3" width="18" height="57.7" rx="4" fill="url(#g12)"/>
+<text class="value" x="349.6" y="359.3" text-anchor="middle" fill="#64748b">1679ms</text>
+<text class="axis" x="349.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="349.6" y="465" text-anchor="middle" font-size="11">73 req · 0 ✗</text>
+<defs><linearGradient id="g13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="359.8" y="386.7" width="18" height="38.3" rx="4" fill="url(#g13)"/>
+<text class="value" x="368.8" y="378.7" text-anchor="middle" fill="#64748b">1114ms</text>
+<text class="axis" x="368.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="368.8" y="465" text-anchor="middle" font-size="11">74 req · 0 ✗</text>
+<defs><linearGradient id="g14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="378.9" y="405.3" width="18" height="19.7" rx="4" fill="url(#g14)"/>
+<text class="value" x="387.9" y="397.3" text-anchor="middle" fill="#64748b">573ms</text>
+<text class="axis" x="387.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="387.9" y="465" text-anchor="middle" font-size="11">57 req · 0 ✗</text>
+<defs><linearGradient id="g15" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="398.0" y="420.0" width="18" height="5.0" rx="4" fill="url(#g15)"/>
+<text class="value" x="407.0" y="412.0" text-anchor="middle" fill="#64748b">146ms</text>
+<text class="axis" x="407.0" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="407.0" y="465" text-anchor="middle" font-size="11">28 req · 0 ✗</text>
+<defs><linearGradient id="g16" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="417.1" y="412.6" width="18" height="12.4" rx="4" fill="url(#g16)"/>
+<text class="value" x="426.1" y="404.6" text-anchor="middle" fill="#64748b">362ms</text>
+<text class="axis" x="426.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="426.1" y="465" text-anchor="middle" font-size="11">42 req · 0 ✗</text>
+<defs><linearGradient id="g17" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="436.2" y="410.8" width="18" height="14.2" rx="4" fill="url(#g17)"/>
+<text class="value" x="445.2" y="402.8" text-anchor="middle" fill="#64748b">414ms</text>
+<text class="axis" x="445.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="445.2" y="465" text-anchor="middle" font-size="11">54 req · 0 ✗</text>
+<defs><linearGradient id="g18" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="455.4" y="406.7" width="18" height="18.3" rx="4" fill="url(#g18)"/>
+<text class="value" x="464.4" y="398.7" text-anchor="middle" fill="#64748b">533ms</text>
+<text class="axis" x="464.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="464.4" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g19" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="474.5" y="398.6" width="18" height="26.4" rx="4" fill="url(#g19)"/>
+<text class="value" x="483.5" y="390.6" text-anchor="middle" fill="#64748b">768ms</text>
+<text class="axis" x="483.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="483.5" y="465" text-anchor="middle" font-size="11">69 req · 0 ✗</text>
+<defs><linearGradient id="g20" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="493.6" y="391.9" width="18" height="33.1" rx="4" fill="url(#g20)"/>
+<text class="value" x="502.6" y="383.9" text-anchor="middle" fill="#64748b">963ms</text>
+<text class="axis" x="502.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="502.6" y="465" text-anchor="middle" font-size="11">73 req · 0 ✗</text>
+<defs><linearGradient id="g21" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="512.8" y="387.7" width="18" height="37.3" rx="4" fill="url(#g21)"/>
+<text class="value" x="521.8" y="379.7" text-anchor="middle" fill="#64748b">1085ms</text>
+<text class="axis" x="521.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="521.8" y="465" text-anchor="middle" font-size="11">84 req · 0 ✗</text>
+<defs><linearGradient id="g22" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="531.9" y="380.9" width="18" height="44.1" rx="4" fill="url(#g22)"/>
+<text class="value" x="540.9" y="372.9" text-anchor="middle" fill="#64748b">1282ms</text>
+<text class="axis" x="540.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="540.9" y="465" text-anchor="middle" font-size="11">60 req · 0 ✗</text>
+<defs><linearGradient id="g23" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="551.0" y="366.3" width="18" height="58.7" rx="4" fill="url(#g23)"/>
+<text class="value" x="560.0" y="358.3" text-anchor="middle" fill="#64748b">1708ms</text>
+<text class="axis" x="560.0" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="560.0" y="465" text-anchor="middle" font-size="11">68 req · 0 ✗</text>
+<defs><linearGradient id="g24" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="570.1" y="293.6" width="18" height="131.4" rx="4" fill="url(#g24)"/>
+<text class="value" x="579.1" y="285.6" text-anchor="middle" fill="#64748b">3825ms</text>
+<text class="axis" x="579.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="579.1" y="465" text-anchor="middle" font-size="11">40 req · 0 ✗</text>
+<defs><linearGradient id="g25" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="589.2" y="166.7" width="18" height="258.3" rx="4" fill="url(#g25)"/>
+<text class="value" x="598.2" y="158.7" text-anchor="middle" fill="#64748b">7514ms</text>
+<text class="axis" x="598.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="598.2" y="465" text-anchor="middle" font-size="11">17 req · 0 ✗</text>
+<defs><linearGradient id="g26" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="608.4" y="155.4" width="18" height="269.6" rx="4" fill="url(#g26)"/>
+<text class="value" x="617.4" y="147.4" text-anchor="middle" fill="#64748b">7843ms</text>
+<text class="axis" x="617.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="617.4" y="465" text-anchor="middle" font-size="11">32 req · 0 ✗</text>
+<defs><linearGradient id="g27" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="627.5" y="287.0" width="18" height="138.0" rx="4" fill="url(#g27)"/>
+<text class="value" x="636.5" y="279.0" text-anchor="middle" fill="#64748b">4015ms</text>
+<text class="axis" x="636.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="636.5" y="465" text-anchor="middle" font-size="11">52 req · 0 ✗</text>
+<defs><linearGradient id="g28" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="646.6" y="346.7" width="18" height="78.3" rx="4" fill="url(#g28)"/>
+<text class="value" x="655.6" y="338.7" text-anchor="middle" fill="#64748b">2280ms</text>
+<text class="axis" x="655.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="655.6" y="465" text-anchor="middle" font-size="11">49 req · 0 ✗</text>
+<defs><linearGradient id="g29" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="665.8" y="348.9" width="18" height="76.1" rx="4" fill="url(#g29)"/>
+<text class="value" x="674.8" y="340.9" text-anchor="middle" fill="#64748b">2216ms</text>
+<text class="axis" x="674.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="674.8" y="465" text-anchor="middle" font-size="11">50 req · 0 ✗</text>
+<defs><linearGradient id="g30" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="684.9" y="403.8" width="18" height="21.2" rx="4" fill="url(#g30)"/>
+<text class="value" x="693.9" y="395.8" text-anchor="middle" fill="#64748b">618ms</text>
+<text class="axis" x="693.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="693.9" y="465" text-anchor="middle" font-size="11">29 req · 0 ✗</text>
+<defs><linearGradient id="g31" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="704.0" y="410.6" width="18" height="14.4" rx="4" fill="url(#g31)"/>
+<text class="value" x="713.0" y="402.6" text-anchor="middle" fill="#64748b">419ms</text>
+<text class="axis" x="713.0" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="713.0" y="465" text-anchor="middle" font-size="11">19 req · 0 ✗</text>
+<defs><linearGradient id="g32" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="723.1" y="401.9" width="18" height="23.1" rx="4" fill="url(#g32)"/>
+<text class="value" x="732.1" y="393.9" text-anchor="middle" fill="#64748b">671ms</text>
+<text class="axis" x="732.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="732.1" y="465" text-anchor="middle" font-size="11">36 req · 0 ✗</text>
+<defs><linearGradient id="g33" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="742.2" y="397.0" width="18" height="28.0" rx="4" fill="url(#g33)"/>
+<text class="value" x="751.2" y="389.0" text-anchor="middle" fill="#64748b">815ms</text>
+<text class="axis" x="751.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="751.2" y="465" text-anchor="middle" font-size="11">59 req · 0 ✗</text>
+<defs><linearGradient id="g34" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="761.4" y="386.8" width="18" height="38.2" rx="4" fill="url(#g34)"/>
+<text class="value" x="770.4" y="378.8" text-anchor="middle" fill="#64748b">1113ms</text>
+<text class="axis" x="770.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="770.4" y="465" text-anchor="middle" font-size="11">56 req · 0 ✗</text>
+<defs><linearGradient id="g35" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="780.5" y="389.2" width="18" height="35.8" rx="4" fill="url(#g35)"/>
+<text class="value" x="789.5" y="381.2" text-anchor="middle" fill="#64748b">1041ms</text>
+<text class="axis" x="789.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="789.5" y="465" text-anchor="middle" font-size="11">65 req · 0 ✗</text>
+<defs><linearGradient id="g36" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="799.6" y="362.3" width="18" height="62.7" rx="4" fill="url(#g36)"/>
+<text class="value" x="808.6" y="354.3" text-anchor="middle" fill="#64748b">1825ms</text>
+<text class="axis" x="808.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="808.6" y="465" text-anchor="middle" font-size="11">55 req · 0 ✗</text>
+<defs><linearGradient id="g37" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="818.8" y="362.1" width="18" height="62.9" rx="4" fill="url(#g37)"/>
+<text class="value" x="827.8" y="354.1" text-anchor="middle" fill="#64748b">1829ms</text>
+<text class="axis" x="827.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="827.8" y="465" text-anchor="middle" font-size="11">51 req · 0 ✗</text>
+<defs><linearGradient id="g38" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="837.9" y="359.3" width="18" height="65.7" rx="4" fill="url(#g38)"/>
+<text class="value" x="846.9" y="351.3" text-anchor="middle" fill="#64748b">1913ms</text>
+<text class="axis" x="846.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="846.9" y="465" text-anchor="middle" font-size="11">58 req · 0 ✗</text>
+<defs><linearGradient id="g39" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="857.0" y="354.4" width="18" height="70.6" rx="4" fill="url(#g39)"/>
+<text class="value" x="866.0" y="346.4" text-anchor="middle" fill="#64748b">2054ms</text>
+<text class="axis" x="866.0" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="866.0" y="465" text-anchor="middle" font-size="11">57 req · 0 ✗</text>
+<defs><linearGradient id="g40" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="876.1" y="330.9" width="18" height="94.1" rx="4" fill="url(#g40)"/>
+<text class="value" x="885.1" y="322.9" text-anchor="middle" fill="#64748b">2737ms</text>
+<text class="axis" x="885.1" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="885.1" y="465" text-anchor="middle" font-size="11">48 req · 0 ✗</text>
+<defs><linearGradient id="g41" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="895.2" y="317.6" width="18" height="107.4" rx="4" fill="url(#g41)"/>
+<text class="value" x="904.2" y="309.6" text-anchor="middle" fill="#64748b">3124ms</text>
+<text class="axis" x="904.2" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="904.2" y="465" text-anchor="middle" font-size="11">52 req · 0 ✗</text>
+<defs><linearGradient id="g42" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="914.4" y="324.7" width="18" height="100.3" rx="4" fill="url(#g42)"/>
+<text class="value" x="923.4" y="316.7" text-anchor="middle" fill="#64748b">2917ms</text>
+<text class="axis" x="923.4" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="923.4" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g43" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="933.5" y="348.9" width="18" height="76.1" rx="4" fill="url(#g43)"/>
+<text class="value" x="942.5" y="340.9" text-anchor="middle" fill="#64748b">2214ms</text>
+<text class="axis" x="942.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="942.5" y="465" text-anchor="middle" font-size="11">72 req · 0 ✗</text>
+<defs><linearGradient id="g44" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="952.6" y="372.0" width="18" height="53.0" rx="4" fill="url(#g44)"/>
+<text class="value" x="961.6" y="364.0" text-anchor="middle" fill="#64748b">1543ms</text>
+<text class="axis" x="961.6" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="961.6" y="465" text-anchor="middle" font-size="11">67 req · 0 ✗</text>
+<defs><linearGradient id="g45" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="971.8" y="393.7" width="18" height="31.3" rx="4" fill="url(#g45)"/>
+<text class="value" x="980.8" y="385.7" text-anchor="middle" fill="#64748b">912ms</text>
+<text class="axis" x="980.8" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="980.8" y="465" text-anchor="middle" font-size="11">61 req · 0 ✗</text>
+<defs><linearGradient id="g46" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="990.9" y="414.5" width="18" height="10.5" rx="4" fill="url(#g46)"/>
+<text class="value" x="999.9" y="406.5" text-anchor="middle" fill="#64748b">304ms</text>
+<text class="axis" x="999.9" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="999.9" y="465" text-anchor="middle" font-size="11">21 req · 0 ✗</text>
+<text class="axis" x="22" y="270" text-anchor="middle" transform="rotate(-90 22 270)">ms</text>
+</svg>

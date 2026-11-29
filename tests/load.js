@@ -1,11 +1,14 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
-const network = JSON.parse(open('../ansible/group_vars/all/lab-network.json')).lab_network;
-const BASE_URL = __ENV.BASE_URL || `http://${network.ips.web1}`;
+// BASE_URL is the only scenario variable, keeping baseline and HA comparable.
+const BASE_URL = __ENV.BASE_URL;
+if (!BASE_URL) {
+  throw new Error('Set BASE_URL, e.g. http://192.168.122.10 or https://192.168.122.100');
+}
 
 export const options = {
-  // The local lab uses self-signed certificates on its HTTPS VIP.
+  // The lab VIP uses a self-signed certificate. This exception is for k6 only.
   insecureSkipTLSVerify: true,
   stages: [
     { duration: '20s', target: 10 },
@@ -19,7 +22,7 @@ export const options = {
 };
 
 export default function () {
-  const res = http.get(`${BASE_URL}/`);
-  check(res, { 'status is 200': (r) => r.status === 200 });
+  const response = http.get(`${BASE_URL}/`);
+  check(response, { 'status is 200': (r) => r.status === 200 });
   sleep(0.2);
 }

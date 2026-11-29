@@ -7,6 +7,14 @@ server {
 
     location = /healthz {
         access_log off;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/healthz.php;
+        fastcgi_pass unix:{{ php_fpm_socket }};
+    }
+
+    # Check léger pour HAProxy : ne passe ni par PHP ni par MySQL/Redis/NFS
+    location = /lb-check {
+        access_log off;
         default_type text/plain;
         return 200 "ok\n";
     }

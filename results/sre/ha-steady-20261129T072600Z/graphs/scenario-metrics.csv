@@ -1,0 +1,4 @@
+scenario,requests,failures,availability_pct,p95_ms,invalid_durations,source
+ha-steady-run1,704,0,100.0,4627.7899997,0,raw JSONL
+ha-steady-run2,767,0,100.0,2454.5722094,0,raw JSONL
+ha-steady-run3,1076,0,100.0,2195.0665215,0,raw JSONL

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:22px;font-weight:700;fill:#0f172a}.subtitle{font-size:13px;fill:#64748b}.axis{font-size:13px;fill:#475569}.value{font-size:15px;font-weight:700}.note{font-size:12px;fill:#94a3b8}.slo{font-size:12px;fill:#dc2626;font-weight:600}</style>
+<text class="title" x="110" y="42">k6 — Débit (requêtes / seconde)</text>
+<text class="subtitle" x="110" y="62">SLO : 99.9% — Projet 04 CCDAD · ISET Sousse</text>
+<rect x="110" y="115" width="900" height="310" fill="#ffffff" stroke="#e2e8f0" rx="4"/>
+<line x1="110" y1="425.0" x2="1010" y2="425.0" stroke="#94a3b8" stroke-dasharray=""/>
+<text class="axis" x="102" y="429.0" text-anchor="end">0.0</text>
+<line x1="110" y1="373.3" x2="1010" y2="373.3" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="377.3" text-anchor="end">2.3</text>
+<line x1="110" y1="321.7" x2="1010" y2="321.7" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="325.7" text-anchor="end">4.7</text>
+<line x1="110" y1="270.0" x2="1010" y2="270.0" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="274.0" text-anchor="end">7.0</text>
+<line x1="110" y1="218.3" x2="1010" y2="218.3" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="222.3" text-anchor="end">9.3</text>
+<line x1="110" y1="166.7" x2="1010" y2="166.7" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="170.7" text-anchor="end">11.7</text>
+<line x1="110" y1="115.0" x2="1010" y2="115.0" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+<text class="axis" x="102" y="119.0" text-anchor="end">14.0</text>
+<defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b" stop-opacity="1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="124.5" y="193.3" width="112" height="231.7" rx="4" fill="url(#g0)"/>
+<text class="value" x="180.5" y="185.3" text-anchor="middle" fill="#64748b">10.5</text>
+<text class="axis" x="180.5" y="447" text-anchor="middle">baseline</text>
+<text class="axis" x="180.5" y="465" text-anchor="middle" font-size="11">2565 req · 0 ✗</text>
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="1"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="251.0" y="212.9" width="112" height="212.1" rx="4" fill="url(#g1)"/>
+<text class="value" x="307.0" y="204.9" text-anchor="middle" fill="#2563eb">9.6</text>
+<text class="axis" x="307.0" y="447" text-anchor="middle">ha-steady</text>
+<text class="axis" x="307.0" y="465" text-anchor="middle" font-size="11">2547 req · 0 ✗</text>
+<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="1"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="377.5" y="190.0" width="112" height="235.0" rx="4" fill="url(#g2)"/>
+<text class="value" x="433.5" y="182.0" text-anchor="middle" fill="#16a34a">10.6</text>
+<text class="axis" x="433.5" y="447" text-anchor="middle">lb1-failure</text>
+<text class="axis" x="433.5" y="465" text-anchor="middle" font-size="11">2614 req · 4 ✗</text>
+<defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="1"/><stop offset="100%" stop-color="#059669" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="504.0" y="196.9" width="112" height="228.1" rx="4" fill="url(#g3)"/>
+<text class="value" x="560.0" y="188.9" text-anchor="middle" fill="#059669">10.3</text>
+<text class="axis" x="560.0" y="447" text-anchor="middle">lb2-failure</text>
+<text class="axis" x="560.0" y="465" text-anchor="middle" font-size="11">2599 req · 68 ✗</text>
+<defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="1"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="630.5" y="166.6" width="112" height="258.4" rx="4" fill="url(#g4)"/>
+<text class="value" x="686.5" y="158.6" text-anchor="middle" fill="#7c3aed">11.7</text>
+<text class="axis" x="686.5" y="447" text-anchor="middle">rolling-update</text>
+<text class="axis" x="686.5" y="465" text-anchor="middle" font-size="11">1869 req · 0 ✗</text>
+<defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ea580c" stop-opacity="1"/><stop offset="100%" stop-color="#ea580c" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="757.0" y="155.4" width="112" height="269.6" rx="4" fill="url(#g5)"/>
+<text class="value" x="813.0" y="147.4" text-anchor="middle" fill="#ea580c">12.2</text>
+<text class="axis" x="813.0" y="447" text-anchor="middle">web1-failure</text>
+<text class="axis" x="813.0" y="465" text-anchor="middle" font-size="11">3058 req · 78 ✗</text>
+<defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="1"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.75"/></linearGradient></defs>
+<rect x="883.5" y="165.9" width="112" height="259.1" rx="4" fill="url(#g6)"/>
+<text class="value" x="939.5" y="157.9" text-anchor="middle" fill="#f59e0b">11.7</text>
+<text class="axis" x="939.5" y="447" text-anchor="middle">web2-failure</text>
+<text class="axis" x="939.5" y="465" text-anchor="middle" font-size="11">2862 req · 76 ✗</text>
+<text class="axis" x="22" y="270" text-anchor="middle" transform="rotate(-90 22 270)">req/s</text>
+<text class="note" x="110" y="566">30 VUs — profil ramp-up 20s / plateau 40s / ramp-down 20s</text>
+</svg>

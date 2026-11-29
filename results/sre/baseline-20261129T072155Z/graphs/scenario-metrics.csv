@@ -1,0 +1,4 @@
+scenario,requests,failures,availability_pct,p95_ms,invalid_durations,source
+baseline-run1,919,0,100.0,2244.6517362,0,raw JSONL
+baseline-run2,808,0,100.0,4122.7031707,0,raw JSONL
+baseline-run3,838,0,100.0,2377.16943625,2,raw JSONL
