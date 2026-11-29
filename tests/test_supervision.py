@@ -10,7 +10,7 @@ import pytest
 
 
 ROOT = Path(__file__).parents[1]
-PLUGIN = ROOT / "wordpress-plugins" / "ccdshop-supervision" / "ccdshop-supervision.php"
+PLUGIN = ROOT / "wordpress-plugins" / "ccdshop-supervision" / "monitoring.php"
 PHP = shutil.which("php")
 DEGRADED = "Degrade"
 
@@ -31,7 +31,10 @@ define('ABSPATH', __DIR__ . '/');
 require {json.dumps(plugin_path)};
 echo json_encode({expression}, JSON_UNESCAPED_UNICODE);
 '''
-    result = subprocess.run([PHP, "-r", source], check=True, capture_output=True, text=True, encoding="utf-8")
+    try:
+        result = subprocess.run([PHP, "-r", source], check=True, capture_output=True, text=True, encoding="utf-8")
+    except OSError as error:
+        pytest.skip(f"PHP CLI cannot run in this environment: {error}")
     return json.loads(result.stdout)
 
 
@@ -96,8 +99,18 @@ def test_session_requires_incrementing_counter_across_two_hosts():
 def test_dashboard_uses_text_content_and_does_not_render_remote_body():
     source = PLUGIN.read_text(encoding="utf-8")
     assert "CCDAD-Shop, Supervision" in source
+    assert source.count("Administration / supervision") == 1
+    assert 'Base de données · CRUD réel' not in source
     assert "Environnement de test" in source
+    assert "ha-demo/api-status.php" in source
+    assert "intervalSeconds=15" in source
+    assert "window.setInterval" in source
     assert ".innerHTML" not in source
-    assert "textContent" in source
+    assert "esc_html(" in source
     assert "wp_remote_retrieve_body" in source  # used only for checks/parsing, not returned
+    assert "ccdshop_demo_products" in source
+    assert "$wpdb->insert" in source and "$wpdb->update" in source and "$wpdb->delete" in source
+    assert "ccdshop_supervision_filesystem_v2" in source
+    assert "probe-' . bin2hex(random_bytes(8)) . '.txt" in source
+    assert "API servie par" in source
 
