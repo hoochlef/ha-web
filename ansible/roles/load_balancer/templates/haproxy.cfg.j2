@@ -19,9 +19,9 @@ defaults
     timeout connect 2s
     timeout client 30s
     timeout server 30s
-    timeout check 1s
-    retries 1
-
+    timeout check 2s
+    retries 3
+    retry-on conn-failure empty-response 502 503
 frontend web_http
     bind *:80
     http-request redirect scheme https code 301
@@ -38,10 +38,11 @@ frontend web_https
 
 backend wordpress_web
     balance roundrobin
-    option httpchk GET /healthz
+    option httpchk GET /lb-check
     http-check expect status 200
-    server web1 {{ lab_network.ips.web1 }}:80 check inter 500ms fastinter 200ms fall 2 rise 2
-    server web2 {{ lab_network.ips.web2 }}:80 check inter 500ms fastinter 200ms fall 2 rise 2
+    default-server inter 1s fastinter 500ms fall 3 rise 2
+    server web1 {{ lab_network.ips.web1 }}:80 check
+    server web2 {{ lab_network.ips.web2 }}:80 check
 
 listen statistics
     bind *:8404
